@@ -73,6 +73,7 @@ export const employeePatchSchema = z.object({
   robloxId: z.int().positive().optional(),
   nameIC: nameICSchema.optional(),
   committees: z.array(otherRanksSchema).optional(),
+  active: z.boolean().optional(),
   qualification: z
     .object({
       update: z.object({

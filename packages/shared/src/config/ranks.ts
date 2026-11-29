@@ -60,6 +60,7 @@ export const otherRanks = {
     "1573701263172964472",
   "Medal Dyrektora ŻEJ Za Wkład w Rozwój Elektrowni": "1573701266037669959",
   "Odznaka Głównego Inżyniera ŻEJ Bezpieczny Rdzeń": "1573701268827013121",
+  "Kierownik Zmiany": "1576637102257344532",
 } satisfies Record<string, string>;
 
 export const allRanks = { ...mainRanks, ...otherRanks };

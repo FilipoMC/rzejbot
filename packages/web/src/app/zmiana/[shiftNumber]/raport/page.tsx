@@ -30,12 +30,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment, Suspense } from "react";
 import StationRows from "./stationRows";
+import { requireEmployee } from "@/lib/auth";
+import { sharedConfig } from "@shared/config/config";
 
 async function getShiftReport(number: string) {
   "use cache";
+
   cacheTag("all");
   cacheTag(`shiftReport:number:${number}`);
-  cacheLife("days");
+  cacheLife("max");
 
   const firstRes = await prisma.shift.findFirst({
     where: {
@@ -134,6 +137,8 @@ export default async function RaportZmiany(
   props: PageProps<"/zmiana/[shiftNumber]/raport">,
 ) {
   const { shiftNumber } = await props.params;
+
+  await requireEmployee();
 
   return RaportZmianyComponent({ shiftNumber });
 }
@@ -441,7 +446,11 @@ export async function RaportZmianyComponent({
           <TableHeader>
             <TableRow noHover={true}>
               <TableHead className="w-min mr-0 px-0"></TableHead>
-              <TableHead className="pl-0 text-center">Stanowisko</TableHead>
+              <TableHead className="pl-0 text-center">
+                <span className="hidden sm:block">Wejście</span>
+                <span className="sm:hidden">We</span>
+              </TableHead>
+              <TableHead className="text-center">Stanowisko</TableHead>
               <TableHead className="text-center">Operator</TableHead>
               <TableHead className="text-center">Tryb</TableHead>
               <TableHead className="text-center">
@@ -461,13 +470,19 @@ export async function RaportZmianyComponent({
                     employeeNameIC: shiftReport.shift.host.nameIC,
                     rating: "-",
                     mode: "-",
-                    time: new Date(),
+                    time: shiftReport.date,
                   },
                 ],
               } satisfies (typeof employeeStationList)[number],
               ...employeeStationList,
             ].map((station, idx) => (
-              <StationRows key={idx} station={station} />
+              <StationRows
+                key={idx}
+                station={station}
+                shortenStationName={Object.keys(sharedConfig.stations).includes(
+                  station.station,
+                )}
+              />
             ))}
           </TableBody>
         </Table>

@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { snowflakeSchema } from "@shared/zod/discordSchemas";
 import { employeeWithChangesPostSchema } from "@shared/zod/employeeSchemas";
+import { revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(
@@ -64,6 +65,9 @@ export async function POST(
         },
       },
     });
+
+    revalidateTag("employees", { expire: 0 });
+
     return NextResponse.json({ ok: true, data: res }, { status: 201 });
   } catch (err) {
     if (

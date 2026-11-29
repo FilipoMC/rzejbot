@@ -5,7 +5,7 @@ import {
   commandSuccess,
   failedToExecute,
 } from "@/utils/commandResponses";
-import { rankGroups } from "@shared/config/ranks";
+import { otherRanks, rankGroups } from "@shared/config/ranks";
 import { ChatInputCommand, CommandData } from "commandkit";
 import { ApplicationCommandOptionType, MessageFlags } from "discord.js";
 
@@ -76,6 +76,7 @@ export const metadata: CustomCommandMetadata = {
     allowedRoles: [
       rankGroups["Kierownictwo Elektrowni"].id,
       rankGroups["Kierownictwo Bloków"].id,
+      otherRanks["Kierownik Zmiany"],
     ],
   },
 };

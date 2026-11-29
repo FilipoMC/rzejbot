@@ -13,9 +13,7 @@ import {
   shiftLogPresencePostAPIResponseSchema,
   shiftLogStationsGetAPIResponseSchema,
   shiftLogStationsPostAPIResponseSchema,
-  shiftPostAPIResponseSchema,
   shiftReportAPIResponseSchema,
-  shiftReportPostAPIResponseSchema,
 } from "../zod/apiResponses/shifts";
 import {
   allEmployeeRanksSchema,
@@ -63,12 +61,8 @@ export type ShiftEmployeeLogAPIResponse = z.output<
   typeof shiftEmployeeLogAPIResponseSchema
 >;
 export type ShiftAPIResponse = z.output<typeof shiftAPIResponseSchema>;
-export type ShiftPostAPIResponse = z.output<typeof shiftPostAPIResponseSchema>;
 export type ShiftReportAPIResponse = z.output<
   typeof shiftReportAPIResponseSchema
->;
-export type ShiftReportPostAPIResponse = z.output<
-  typeof shiftReportPostAPIResponseSchema
 >;
 export type ShiftLogStationsPostAPIResponse = z.output<
   typeof shiftLogStationsPostAPIResponseSchema
