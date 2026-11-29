@@ -110,7 +110,7 @@ export const chatInput: ChatInputCommand = async ({ interaction }) => {
       channels.kierownicy_zmian,
     );
 
-    const content = `${hyperlink(`Raport ze zmiany ${shift.shiftNumber}`, websitePages.shiftReport(shift.shiftNumber))} został zatwierdzony przez Kierownika Bloków`;
+    const content = `${hyperlink(`Raport ze zmiany ${shift.shiftNumber}`, websitePages.shiftReportPreview(shift.shiftNumber))} został zatwierdzony przez Kierownika Bloków`;
 
     stuffToSend.push({ channel, content });
   }
@@ -121,6 +121,14 @@ export const chatInput: ChatInputCommand = async ({ interaction }) => {
     const content = websitePages.shiftReport(shift.shiftNumber);
 
     stuffToSend.push({ channel, content });
+
+    const channelKZ = await interaction.client.channels.fetch(
+      channels.kierownicy_zmian,
+    );
+
+    const contentKZ = `${hyperlink(`Raport ze zmiany ${shift.shiftNumber}`, websitePages.shiftReport(shift.shiftNumber))} został zatwierdzony przez Głównego Inżyniera`;
+
+    stuffToSend.push({ channel: channelKZ, content: contentKZ });
   }
 
   let success = true;

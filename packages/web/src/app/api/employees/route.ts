@@ -1,8 +1,9 @@
 import { prisma } from "@/lib/prisma";
-import { employeePostSchema } from "@shared/zod/employeeSchemas";
 import { Prisma } from "@prisma/client";
-import { NextRequest, NextResponse } from "next/server";
 import { sharedConfig } from "@shared/config/config";
+import { employeePostSchema } from "@shared/zod/employeeSchemas";
+import { revalidateTag } from "next/cache";
+import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => "JSON z prismy sie rozwalil");
@@ -56,6 +57,8 @@ export async function POST(req: NextRequest) {
         },
       },
     });
+
+    revalidateTag("employees", { expire: 0 });
 
     return NextResponse.json({ ok: true, data: res }, { status: 201 });
   } catch (err) {

@@ -78,14 +78,12 @@ type Props = {
     dose: number | null;
   }[];
   stationList: DbActionData<ReturnType<typeof getShiftStations>>;
-  accessKey: string;
 };
 
 export function EdytujZmianeForm({
   shiftReport,
   doseList,
   stationList: employeeStationList,
-  accessKey,
 }: Props) {
   const computedValues = useMemo(() => {
     return {
@@ -191,11 +189,10 @@ export function EdytujZmianeForm({
 
   const onSubmit: SubmitHandler<FormValues> = async (data: FormValues) => {
     try {
-      await submitEditShiftReportForm(
-        accessKey,
-        shiftReport.shift.shiftNumber,
-        { ...data, goalMet: data.goalMet === "pozytywnym" ? true : false },
-      );
+      await submitEditShiftReportForm(shiftReport.shift.shiftNumber, {
+        ...data,
+        goalMet: data.goalMet === "pozytywnym" ? true : false,
+      });
       localStorage.removeItem(localStorageKey);
       setFormFeedback({
         success: true,

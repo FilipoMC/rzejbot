@@ -1,5 +1,7 @@
 "use client";
 
+import FormatDate from "@/components/formatDate";
+import FormatDateOrNA from "@/components/formatDateOrNA";
 import { TableCell, TableRow } from "@/components/ui/table";
 import { getShiftStations } from "@/lib/sharedDbActions";
 import { DbActionData } from "@/types/dbActions";
@@ -8,16 +10,29 @@ import { useState } from "react";
 
 export default function StationRows({
   station,
+  shortenStationName,
 }: {
   station: DbActionData<ReturnType<typeof getShiftStations>>[number];
+  shortenStationName?: boolean;
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  shortenStationName ??= true;
 
   if (station.operators.length === 1) {
     return (
       <TableRow>
         <TableCell className="px-0 mx-0"></TableCell>
-        <TableCell className="text-center pl-0">{station.station}</TableCell>
+        <TableCell className="text-center pl-0">
+          <FormatDate date={station.operators[0].time} format="HH:mm" />
+        </TableCell>
+        <TableCell className="text-center">
+          <span className="hidden sm:block">{station.station}</span>
+          <span className="sm:hidden">
+            {shortenStationName ?
+              `${station.station.split(" ")[0][0]}. ${station.station.split(" ")[1]}`
+            : station.station}
+          </span>
+        </TableCell>
         <TableCell className="text-center">
           <span className="hidden sm:block">
             {station.operators[0].employeeNameIC}
@@ -45,7 +60,20 @@ export default function StationRows({
             onClick={() => setIsOpen(!isOpen)}
           />
         </TableCell>
-        <TableCell className="text-center pl-0">{station.station}</TableCell>
+        <TableCell className="text-center pl-0">
+          <FormatDateOrNA
+            date={station.operators.at(-1)?.time ?? null}
+            format="HH:mm"
+          />
+        </TableCell>
+        <TableCell className="text-center pl-0">
+          <span className="hidden sm:block">{station.station}</span>
+          <span className="sm:hidden">
+            {shortenStationName ?
+              `${station.station.split(" ")[0][0]}. ${station.station.split(" ")[1]}`
+            : station.station}
+          </span>
+        </TableCell>
         <TableCell className="text-center">
           <span className="hidden sm:block">
             {station.operators.at(-1)!.employeeNameIC}
@@ -74,7 +102,15 @@ export default function StationRows({
               >
                 <TableCell className="px-0 mx-0"></TableCell>
                 <TableCell className="text-center pl-0">
-                  {station.station}
+                  <FormatDate date={operator.time} format="HH:mm" />
+                </TableCell>
+                <TableCell className="text-center pl-0">
+                  <span className="hidden sm:block">{station.station}</span>
+                  <span className="sm:hidden">
+                    {shortenStationName ?
+                      `${station.station.split(" ")[0][0]}. ${station.station.split(" ")[1]}`
+                    : station.station}
+                  </span>
                 </TableCell>
                 <TableCell className="text-center">
                   <span className="hidden sm:block">

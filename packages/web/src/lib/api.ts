@@ -3,7 +3,7 @@ import { cacheLife } from "next/cache";
 
 export async function getRobloxUsersByIds(ids: number[]) {
   "use cache";
-  cacheLife("days");
+  cacheLife("max");
 
   try {
     const res = await fetch("https://users.roblox.com/v1/users", {

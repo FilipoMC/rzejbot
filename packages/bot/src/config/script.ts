@@ -1,19 +1,19 @@
 import images from "@/config/images";
 import { Logger } from "commandkit";
 
-export const websiteUrl = `http://${process.env.SERVER_IP}${process.env.SERVER_PORT ? `:${process.env.SERVER_PORT}` : ""}`;
+export const websiteUrl = `${process.env.SERVER_PROTOCOL}://${process.env.SERVER_IP}${process.env.SERVER_PORT ? `:${process.env.SERVER_PORT}` : ""}`;
 
 export const websitePages = {
   shiftPlan: (number: string) =>
     `${websiteUrl}/zmiana/${number.replaceAll("/", "-")}/plan`,
-  shiftPlanPreview: (number: string, accessToken: string) =>
-    `${websiteUrl}/zmiana/${number.replaceAll("/", "-")}/plan/podglad/${accessToken}`,
+  shiftPlanPreview: (number: string) =>
+    `${websiteUrl}/zmiana/${number.replaceAll("/", "-")}/plan/podglad`,
   shiftReport: (number: string) =>
     `${websiteUrl}/zmiana/${number.replaceAll("/", "-")}/raport`,
-  shiftReportEdit: (number: string, accessToken: string) =>
-    `${websitePages.shiftReport(number)}/edytuj/${accessToken}`,
-  shiftReportPreview: (number: string, accessToken: string) =>
-    `${websitePages.shiftReport(number)}/podglad/${accessToken}`,
+  shiftReportEdit: (number: string) =>
+    `${websitePages.shiftReport(number)}/edytuj`,
+  shiftReportPreview: (number: string) =>
+    `${websitePages.shiftReport(number)}/podglad`,
 };
 
 export const shiftEventName = (number: string) => `Zmiana ${number}` as const;

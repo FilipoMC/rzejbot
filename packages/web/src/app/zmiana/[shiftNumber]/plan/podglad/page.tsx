@@ -1,4 +1,3 @@
-import { hashAccessKey } from "@/lib/accessKeys";
 import { prisma } from "@/lib/prisma";
 import { toPlain } from "@/lib/utils";
 import { shiftNumberSchema } from "@shared/zod/shiftSchemas";
@@ -6,22 +5,27 @@ import { Metadata } from "next";
 import { cacheLife, cacheTag } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import { PlanZmianyComponent } from "../page";
-import { cookies } from "next/headers";
+import { requireEmployee } from "@/lib/auth";
+import { isManager } from "@/lib/employee";
 
-async function getShiftPlan(number: string, accessKey: string) {
+async function getShiftPlan(number: string) {
   "use cache";
   cacheTag("all");
   cacheTag(`shift:number:${number}`);
-  cacheLife("days");
+  cacheLife("max");
   const res = await prisma.shift.findFirst({
     where: {
       shiftNumber: number,
-      previewAccessTokenHash: hashAccessKey(accessKey),
     },
     select: {
       approved: true,
       shiftNumber: true,
       id: true,
+      host: {
+        select: {
+          id: true,
+        },
+      },
     },
   });
 
@@ -45,17 +49,7 @@ export default async function PlanZmiany(
     notFound();
   }
 
-  const cookieStore = await cookies();
-
-  const accessKey = cookieStore.get(
-    `shift_preview_token_${shiftNumberParsed.data.replace("/", "-")}`,
-  )?.value;
-
-  if (!accessKey) {
-    notFound();
-  }
-
-  const shift = await getShiftPlan(shiftNumberParsed.data, accessKey);
+  const shift = await getShiftPlan(shiftNumberParsed.data);
 
   if (!shift) {
     notFound();
@@ -63,6 +57,17 @@ export default async function PlanZmiany(
 
   if (shift.approved) {
     redirect(`/zmiana/${shiftNumber}/plan`);
+  }
+
+  const employee = await requireEmployee();
+
+  const isShiftHost = shift.host.id === employee.id;
+
+  const hasAccess =
+    isShiftHost || isManager(employee.rank) || employee.role === "Dev";
+
+  if (!hasAccess) {
+    notFound();
   }
 
   return PlanZmianyComponent({ shiftNumber, isPreview: true });

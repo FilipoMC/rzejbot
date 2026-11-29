@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { employeePatchSchema } from "@shared/zod/employeeSchemas";
 import { Prisma } from "@prisma/client";
+import { revalidateTag } from "next/cache";
 
 export async function GET(
   req: NextRequest,
@@ -126,6 +127,8 @@ export async function PATCH(
             },
       },
     });
+
+    revalidateTag("employees", { expire: 0 });
 
     return NextResponse.json({ ok: true, data: res }, { status: 200 });
   } catch (err) {
