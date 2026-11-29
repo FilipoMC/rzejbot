@@ -37,6 +37,9 @@ export async function getCurrentEmployee() {
   return getEmployeeById(Number(session.user.id));
 }
 
+/**
+ * @returns employee if it exists, never if it doesn't
+ */
 export async function requireEmployee() {
   const employee = await getCurrentEmployee();
 

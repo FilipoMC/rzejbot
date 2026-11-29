@@ -77,8 +77,6 @@ model Shift {
   shiftGoal               String
   notes                   String
 
-  previewAccessTokenHash String
-
   approvedByUM Boolean @default(true)
   approved     Boolean @default(false)
 
@@ -103,10 +101,8 @@ model ShiftReport {
   goalMet Boolean?
   summary String?
 
-  accessTokenHash        String
-  previewAccessTokenHash String
-  approvedByUM           Boolean @default(false)
-  approved               Boolean @default(false)
+  approvedByUM Boolean @default(false)
+  approved     Boolean @default(false)
 
   accidents Accident[] @relation
   cohostId  Int?

@@ -209,7 +209,7 @@ export const chatInput: ChatInputCommand = async ({ interaction }) => {
     }
 
     await channel.send(
-      `**${shift.data.shiftNumber}** - Przesłano do zatwierdzenia ${hyperlink("plan zmiany", websitePages.shiftPlanPreview(shift.data.shiftNumber, shift.data.previewAccessToken))}`,
+      `**${shift.data.shiftNumber}** - Przesłano do zatwierdzenia ${hyperlink("plan zmiany", websitePages.shiftPlanPreview(shift.data.shiftNumber))}`,
     );
 
     await commandSuccess({

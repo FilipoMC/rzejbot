@@ -8,6 +8,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
+import { requireEmployee } from "@/lib/auth";
 import { getManagers } from "@/lib/db";
 import { prisma } from "@/lib/prisma";
 import { toPlain } from "@/lib/utils";
@@ -22,12 +23,11 @@ async function getShift(number: string) {
   "use cache";
   cacheTag("all");
   cacheTag(`shift:number:${number}`);
-  cacheLife("days");
+  cacheLife("max");
 
   const res = await prisma.shift.findUnique({
     where: { shiftNumber: number },
     include: { host: true },
-    omit: { previewAccessTokenHash: true },
   });
 
   if (!res) {
@@ -56,6 +56,8 @@ export async function PlanZmianyComponent({
   shiftNumber: string;
   isPreview?: boolean;
 }) {
+  await requireEmployee();
+
   const shiftNumberParsed = shiftNumberSchema.safeParse(shiftNumber);
 
   if (!shiftNumberParsed.success) {

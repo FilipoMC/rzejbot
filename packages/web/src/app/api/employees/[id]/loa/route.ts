@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { loaPostSchema } from "@shared/zod/employeeSchemas";
+import { revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(
@@ -34,6 +35,9 @@ export async function POST(
         employee: { select: { discordId: true } },
       },
     });
+
+    revalidateTag("employees", { expire: 0 });
+
     return NextResponse.json({ ok: true, data: prismaRes }, { status: 201 });
   } catch (err) {
     if (

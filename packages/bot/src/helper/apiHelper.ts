@@ -19,14 +19,12 @@ import {
   ShiftLogDosesPost,
   ShiftLogDosesPostAPIResponse,
   EmployeeWithChangesAPIResponse,
-  ShiftReportPostAPIResponse,
   EmployeeWithChangesPost,
   EmployeeChangePostAPIResponse,
   ShiftLogPresenceInitialPostAPIResponse,
   ShiftLogPresenceInitialPost,
   ShiftLogPresencePost,
   ShiftLogPresencePostAPIResponse,
-  ShiftPostAPIResponse,
   ShiftPatch,
 } from "@shared/types/api";
 import { getContext, Logger } from "commandkit";
@@ -126,18 +124,12 @@ interface ApiHelper {
      */
     create: (
       req: ShiftPost,
-    ) => Promise<
-      ApiHelperReturnType<ShiftPostAPIResponse, z.ZodError<ShiftPost>>
-    >;
+    ) => Promise<ApiHelperReturnType<ShiftAPIResponse, z.ZodError<ShiftPost>>>;
 
     update: (
       shiftId: number,
       request: ShiftPatch,
     ) => Promise<ApiHelperReturnType<ShiftAPIResponse>>;
-
-    resetAccessToken: (
-      shiftId: number,
-    ) => Promise<ApiHelperReturnType<ShiftPostAPIResponse>>;
 
     /**
      * Fetches a shift
@@ -203,7 +195,7 @@ interface ApiHelper {
       markBriefingStart: (
         shiftId: number,
         date?: Date,
-      ) => Promise<ApiHelperReturnType<ShiftReportPostAPIResponse>>;
+      ) => Promise<ApiHelperReturnType<ShiftReportAPIResponse>>;
       mark: (
         event: "shiftStart" | "shiftEnd",
         shiftId: number,
@@ -217,9 +209,6 @@ interface ApiHelper {
         shiftId: number,
         status: { approved?: boolean; approvedByUM?: boolean },
       ) => Promise<ApiHelperReturnType<ShiftReportAPIResponse>>;
-      resetAccessToken: (
-        shiftId: number,
-      ) => Promise<ApiHelperReturnType<ShiftReportPostAPIResponse>>;
     };
   };
   employee: {

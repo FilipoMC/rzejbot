@@ -47,19 +47,16 @@ export function createManageShiftEmbedStage1Components(
     const newEmbed = getShiftManageEmbed(shift, shiftReport, []);
 
     await Promise.all([
-      interaction.followUp({
-        flags: MessageFlags.Ephemeral,
-        content: `Link do edytowania raportu zmiany: ${websitePages.shiftReportEdit(shiftReport.shift.shiftNumber, shiftReport.accessToken)}`,
-      }),
-      interaction.user.send(
-        `**${shift.shiftNumber}** - ${hyperlink("Link do edytowania raportu zmiany", websitePages.shiftReportEdit(shiftReport.shift.shiftNumber, shiftReport.accessToken))}`,
-      ),
       interaction.client.channels
         .fetch(channels.kierownicy_zmian)
         .then((channel) => {
           if (channel?.isSendable()) {
             channel.send(
-              `**${shiftReport.shift.shiftNumber}** - ${hyperlink("podgląd raportu zmiany", websitePages.shiftReportPreview(shiftReport.shift.shiftNumber, shiftReport.previewAccessToken))}`,
+              [
+                `**${shiftReport.shift.shiftNumber}**`,
+                `${hyperlink("podgląd raportu zmiany", websitePages.shiftReportPreview(shiftReport.shift.shiftNumber))}`,
+                `${hyperlink("edytowanie raportu zmiany", websitePages.shiftReportEdit(shiftReport.shift.shiftNumber))}`,
+              ].join("\n"),
             );
           } else {
             Logger.error({

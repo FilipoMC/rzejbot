@@ -15,8 +15,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { hashAccessKey } from "@/lib/accessKeys";
 import { getRobloxUsersByIds } from "@/lib/api";
+import { requireEmployee } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getShiftStations } from "@/lib/sharedDbActions";
 import { toPlain } from "@/lib/utils";
@@ -28,7 +28,6 @@ import { cacheLife, cacheTag } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { EdytujZmianeForm } from "./form";
-import { cookies } from "next/headers";
 const shiftReportSelect = (date: Date) => {
   return {
     date: true,
@@ -45,6 +44,7 @@ const shiftReportSelect = (date: Date) => {
         unit: true,
         host: {
           select: {
+            id: true,
             discordId: true,
             nameIC: true,
             robloxId: true,
@@ -99,12 +99,12 @@ const shiftReportSelect = (date: Date) => {
   } satisfies Prisma.ShiftReportSelect;
 };
 
-async function getShiftReport(number: string, accessKey: string) {
+async function getShiftReport(number: string) {
   "use cache";
   cacheTag("all");
   cacheTag(`shiftReport:number:${number}`);
   cacheTag(`shiftReportEdit:number:${number}`);
-  cacheLife("days");
+  cacheLife("max");
 
   const firstRes = await prisma.shift.findFirst({
     where: {
@@ -126,7 +126,6 @@ async function getShiftReport(number: string, accessKey: string) {
   const res = await prisma.shiftReport.findFirst({
     where: {
       shift: { shiftNumber: number },
-      accessTokenHash: hashAccessKey(accessKey),
     },
     select: shiftReportSelect(firstRes.report?.date ?? firstRes.plannedDate),
   });
@@ -161,23 +160,17 @@ export default async function RaportZmiany(
     notFound();
   }
 
-  const cookieStore = await cookies();
-
-  const accessKey = cookieStore.get(
-    `report_edit_token_${shiftNumberParsed.data.replace("/", "-")}`,
-  )?.value;
-
-  if (!accessKey) {
-    notFound();
-  }
-
-  const shiftReport = await getShiftReport(shiftNumberParsed.data, accessKey);
+  const shiftReport = await getShiftReport(shiftNumberParsed.data);
 
   if (!shiftReport) {
     notFound();
   }
 
-  if (shiftReport.approved) {
+  const employee = await requireEmployee();
+
+  const isShiftHost = shiftReport.shift.host.id === employee.id;
+
+  if (shiftReport.approved || !isShiftHost) {
     redirect(`/zmiana/${shiftNumber}/raport`);
   }
 
@@ -395,7 +388,6 @@ export default async function RaportZmiany(
         shiftReport={shiftReport}
         stationList={employeeStationList}
         doseList={employeeDoseList}
-        accessKey={accessKey}
       />
     </div>
   );

@@ -52,7 +52,7 @@ export async function getManagers(time: Date) {
   );
 
   if (!mainME) {
-    console.error("theres no GI assigned at", time);
+    console.error("theres no GI assigned at", time.toString());
     return null;
   }
 
