@@ -39,7 +39,9 @@ const empAddmodalSubmitHadler: OnModalKitSubmit = async (interaction, ctx) => {
     user: interaction.fields.getSelectedUsers("user", true).at(0)!,
     nameIC: interaction.fields.getTextInputValue("nameIC"),
     robloxUser: interaction.fields.getTextInputValue("robloxName"),
-    rank: interaction.fields.getStringSelectValues("rank")[0] as EmployeeRanks,
+    rank: interaction.fields
+      .getStringSelectValues("rank")[0]
+      ?.replaceAll("_", " ") as EmployeeRanks,
     qual: interaction.fields.getCheckboxGroup("qualification"),
   };
 

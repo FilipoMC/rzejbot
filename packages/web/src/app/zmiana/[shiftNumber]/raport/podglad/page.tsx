@@ -1,4 +1,5 @@
-import { hashAccessKey } from "@/lib/accessKeys";
+import { requireEmployee } from "@/lib/auth";
+import { isManager } from "@/lib/employee";
 import { prisma } from "@/lib/prisma";
 import { toPlain } from "@/lib/utils";
 import { shiftNumberSchema } from "@shared/zod/shiftSchemas";
@@ -6,23 +7,22 @@ import { Metadata } from "next";
 import { cacheLife, cacheTag } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import { RaportZmianyComponent } from "../page";
-import { cookies } from "next/headers";
 
-async function getShiftReport(number: string, accessKey: string) {
+async function getShiftReport(number: string) {
   "use cache";
   cacheTag("all");
   cacheTag(`shiftReport:number:${number}`);
   cacheTag(`shiftReportEdit:number:${number}`);
-  cacheLife("days");
+  cacheLife("max");
 
   const res = await prisma.shiftReport.findFirst({
     where: {
       shift: { shiftNumber: number },
-      previewAccessTokenHash: hashAccessKey(accessKey),
     },
     select: {
       approved: true,
-      shift: { select: { shiftNumber: true, id: true } },
+      cohost: true,
+      shift: { select: { shiftNumber: true, id: true, host: true } },
     },
   });
 
@@ -47,23 +47,20 @@ export default async function RaportZmiany(
     notFound();
   }
 
-  const cookieStore = await cookies();
-
-  const accessKey = cookieStore.get(
-    `report_preview_token_${shiftNumberParsed.data.replace("/", "-")}`,
-  )?.value;
-
-  if (!accessKey) {
-    notFound();
-  }
-
-  const shiftReport = await getShiftReport(shiftNumberParsed.data, accessKey);
+  const shiftReport = await getShiftReport(shiftNumberParsed.data);
 
   if (!shiftReport) {
     notFound();
   }
 
-  if (shiftReport.approved) {
+  const employee = await requireEmployee();
+
+  const isShiftHost = shiftReport.shift.host.id === employee.id;
+
+  const hasAccess =
+    isShiftHost || isManager(employee.rank) || employee.role === "Dev";
+
+  if (shiftReport.approved || !hasAccess) {
     redirect(`/zmiana/${shiftNumber}/raport`);
   }
 

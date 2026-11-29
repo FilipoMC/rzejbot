@@ -7,6 +7,11 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum Role {
+  User
+  Dev
+}
+
 model Employee {
   id           Int                @id @default(autoincrement())
   discordId    String             @unique
@@ -19,6 +24,8 @@ model Employee {
   loas         LOA[]
 
   system Boolean @default(false)
+  active Boolean @default(true)
+  role   Role    @default(User)
 
   employeeChanges       EmployeeChange[] @relation("EmpChanges")
   employeeChangesIssued EmployeeChange[] @relation("EmpChangesIssued")
@@ -70,8 +77,6 @@ model Shift {
   shiftGoal               String
   notes                   String
 
-  previewAccessTokenHash String
-
   approvedByUM Boolean @default(true)
   approved     Boolean @default(false)
 
@@ -96,10 +101,8 @@ model ShiftReport {
   goalMet Boolean?
   summary String?
 
-  accessTokenHash        String
-  previewAccessTokenHash String
-  approvedByUM           Boolean @default(false)
-  approved               Boolean @default(false)
+  approvedByUM Boolean @default(false)
+  approved     Boolean @default(false)
 
   accidents Accident[] @relation
   cohostId  Int?

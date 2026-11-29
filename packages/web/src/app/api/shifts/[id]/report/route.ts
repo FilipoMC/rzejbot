@@ -1,4 +1,3 @@
-import { generateAccessKey } from "@/lib/accessKeys";
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import {
@@ -29,10 +28,6 @@ export async function GET(
       include: {
         cohost: { select: { discordId: true } },
         shift: { select: { shiftNumber: true } },
-      },
-      omit: {
-        accessTokenHash: true,
-        previewAccessTokenHash: true,
       },
     });
 
@@ -86,10 +81,6 @@ export async function POST(
   }
 
   try {
-    const { rawKey, hashedKey } = generateAccessKey();
-    const { rawKey: rawPreviewKey, hashedKey: hashedPreviewKey } =
-      generateAccessKey();
-
     const res = await prisma.shiftReport.create({
       data: {
         ...body,
@@ -98,16 +89,10 @@ export async function POST(
           body.cohost ?
             { connect: { discordId: body.cohost, system: false } }
           : undefined,
-        accessTokenHash: hashedKey,
-        previewAccessTokenHash: hashedPreviewKey,
       },
       include: {
         cohost: { select: { discordId: true } },
         shift: { select: { shiftNumber: true } },
-      },
-      omit: {
-        accessTokenHash: true,
-        previewAccessTokenHash: true,
       },
     });
 
@@ -116,11 +101,7 @@ export async function POST(
     return NextResponse.json(
       {
         ok: true,
-        data: {
-          ...res,
-          accessToken: rawKey,
-          previewAccessToken: rawPreviewKey,
-        },
+        data: res,
       },
       { status: 201 },
     );
@@ -205,10 +186,6 @@ export async function PATCH(
       include: {
         cohost: { select: { discordId: true } },
         shift: { select: { shiftNumber: true } },
-      },
-      omit: {
-        accessTokenHash: true,
-        previewAccessTokenHash: true,
       },
     });
 

@@ -13,9 +13,7 @@ import {
   shiftLogPresencePostAPIResponseSchema,
   shiftLogStationsGetAPIResponseSchema,
   shiftLogStationsPostAPIResponseSchema,
-  shiftPostAPIResponseSchema,
   shiftReportAPIResponseSchema,
-  shiftReportPostAPIResponseSchema,
 } from "@shared/zod/apiResponses/shifts";
 import {
   shiftLogAbsencePostSchema,
@@ -52,9 +50,7 @@ ApiHelper.shifts.create = async (request) => {
     .json()
     .catch(() => "JSON z prismy sie rozwalil");
 
-  const bodyParsed = apiResponseSchema(shiftPostAPIResponseSchema).safeParse(
-    body,
-  );
+  const bodyParsed = apiResponseSchema(shiftAPIResponseSchema).safeParse(body);
 
   if (!bodyParsed.success) {
     Logger.error(z.treeifyError(bodyParsed.error));
@@ -120,45 +116,6 @@ ApiHelper.shifts.update = async (shiftId, request) => {
           status: "apiError",
           errorStatus: "notFound",
           error: "Zmiana lub pracownik nie istnieje",
-        };
-      default:
-        Logger.error(bodyParsed.data.error);
-        return {
-          status: "apiError",
-          errorStatus: "serverError",
-          error: "Wystąpił błąd podczas komunikacji z serwerem.",
-        };
-    }
-  }
-};
-
-ApiHelper.shifts.resetAccessToken = async (shiftId) => {
-  const res = await fetchWithErrorHandling(
-    getRequestURL(`shifts/${shiftId}/reset-token`),
-    requestOptions("POST"),
-  );
-  const body: unknown = await res
-    .json()
-    .catch(() => "JSON z prismy sie rozwalil");
-
-  const bodyParsed = apiResponseSchema(shiftPostAPIResponseSchema).safeParse(
-    body,
-  );
-
-  if (!bodyParsed.success) {
-    Logger.error(z.treeifyError(bodyParsed.error));
-    return { status: "apiResponseParsingError" };
-  }
-
-  if (bodyParsed.data.ok) {
-    return { status: "ok", data: bodyParsed.data.data };
-  } else {
-    switch (res.status) {
-      case 404:
-        return {
-          status: "apiError",
-          errorStatus: "notFound",
-          error: "Zmiana nie istnieje",
         };
       default:
         Logger.error(bodyParsed.data.error);
@@ -642,9 +599,9 @@ ApiHelper.shifts.report.markBriefingStart = async (shiftId, date) => {
     .json()
     .catch(() => "JSON z prismy sie rozwalil");
 
-  const bodyParsed = apiResponseSchema(
-    shiftReportPostAPIResponseSchema,
-  ).safeParse(body);
+  const bodyParsed = apiResponseSchema(shiftReportAPIResponseSchema).safeParse(
+    body,
+  );
 
   if (!bodyParsed.success) {
     Logger.error(z.treeifyError(bodyParsed.error));
@@ -871,45 +828,6 @@ ApiHelper.shifts.report.changeApproval = async (shiftId, status) => {
   const bodyParsed = apiResponseSchema(shiftReportAPIResponseSchema).safeParse(
     body,
   );
-
-  if (!bodyParsed.success) {
-    Logger.error(z.treeifyError(bodyParsed.error));
-    return { status: "apiResponseParsingError" };
-  }
-
-  if (bodyParsed.data.ok) {
-    return { status: "ok", data: bodyParsed.data.data };
-  } else {
-    switch (res.status) {
-      case 404:
-        return {
-          status: "apiError",
-          errorStatus: "notFound",
-          error: "Zmiana nie istnieje",
-        };
-      default:
-        Logger.error(bodyParsed.data.error);
-        return {
-          status: "apiError",
-          errorStatus: "serverError",
-          error: "Wystąpił błąd podczas komunikacji z serwerem.",
-        };
-    }
-  }
-};
-
-ApiHelper.shifts.report.resetAccessToken = async (shiftId) => {
-  const res = await fetchWithErrorHandling(
-    getRequestURL(`shifts/${shiftId}/report/reset-token`),
-    requestOptions("POST"),
-  );
-  const body: unknown = await res
-    .json()
-    .catch(() => "JSON z prismy sie rozwalil");
-
-  const bodyParsed = apiResponseSchema(
-    shiftReportPostAPIResponseSchema,
-  ).safeParse(body);
 
   if (!bodyParsed.success) {
     Logger.error(z.treeifyError(bodyParsed.error));

@@ -23,10 +23,6 @@ export const shiftAPIResponseSchema = z.object({
   createdAt: isoDateStringSchema,
 });
 
-export const shiftPostAPIResponseSchema = shiftAPIResponseSchema.extend({
-  previewAccessToken: z.string(),
-});
-
 export const shiftEmployeeLogAPIResponseSchema = z.object({
   id: z.number().nonnegative(),
   absence: z.boolean().nullable(),
@@ -70,12 +66,6 @@ export const shiftReportAPIResponseSchema = z.object({
   updatedAt: isoDateStringSchema,
   createdAt: isoDateStringSchema,
 });
-
-export const shiftReportPostAPIResponseSchema =
-  shiftReportAPIResponseSchema.extend({
-    accessToken: z.string(),
-    previewAccessToken: z.string(),
-  });
 
 export const shiftLogStationsGetAPIResponseSchema = z.array(
   z.object({

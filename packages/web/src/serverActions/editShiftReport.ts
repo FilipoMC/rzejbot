@@ -1,6 +1,6 @@
 "use server";
 
-import { hashAccessKey } from "@/lib/accessKeys";
+import { auth, getEmployeeById } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { formSchema } from "@/zod/shiftReportEditFormSchema";
 import _ from "lodash";
@@ -12,21 +12,28 @@ const inputFormSchema = formSchema
   .extend({ goalMet: z.boolean() });
 
 export async function submitEditShiftReportForm(
-  key: string,
   shiftNumber: string,
   content: z.infer<typeof inputFormSchema>,
 ) {
   try {
-    const [keyChecked, shiftNumberChecked, contentChecked] = z
-      .tuple([z.string(), z.string(), inputFormSchema])
-      .parse([key, shiftNumber, content]);
+    const [shiftNumberChecked, contentChecked] = z
+      .tuple([z.string(), inputFormSchema])
+      .parse([shiftNumber, content]);
+
+    const session = await auth();
+
+    const employee = await getEmployeeById(Number(session?.user?.id));
+
+    if (!employee) {
+      throw "ok bro";
+    }
 
     const shiftReport = await prisma.shiftReport.findFirst({
       where: {
         shift: {
           shiftNumber: shiftNumberChecked,
+          hostId: employee.id,
         },
-        accessTokenHash: hashAccessKey(keyChecked),
         approved: false,
       },
     });
