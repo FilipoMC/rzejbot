@@ -5,12 +5,7 @@ import { commandError } from "@/utils/commandResponses";
 import { deferAfter } from "@/utils/utilityFunctions";
 import { ShiftAPIResponse } from "@shared/types/api";
 import { Button, ButtonKit, Logger, OnButtonKitClick } from "commandkit";
-import {
-  ActionRowBuilder,
-  ButtonStyle,
-  hyperlink,
-  MessageFlags,
-} from "discord.js";
+import { ActionRowBuilder, ButtonStyle, hyperlink } from "discord.js";
 import { createManageShiftEmbedStage2Components } from "./stage2";
 import {
   createShiftManageEmbedComponentsFilter,
