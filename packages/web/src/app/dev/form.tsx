@@ -141,6 +141,25 @@ export function DevForm() {
           <Button type="submit">wyslij</Button>
           <div className="grow"></div>
         </form>
+
+        <form action={formAction} className="flex gap-2">
+          <span>change-um-plan-approval</span>
+          <input type="hidden" name="action" value="change-um-plan-approval" />
+          <Input
+            type="text"
+            name="shiftnumber"
+            className="w-50"
+            placeholder="shift number"
+          />
+          <Input
+            type="text"
+            name="state"
+            className="w-50"
+            placeholder="empty for false, anything true"
+          />
+          <Button type="submit">wyslij</Button>
+          <div className="grow"></div>
+        </form>
       </fieldset>
     </>
   );

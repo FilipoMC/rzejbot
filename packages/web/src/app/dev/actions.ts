@@ -159,6 +159,40 @@ export async function devAction(
       return { status: "! removed x minutes from clocked time" };
     }
 
+    case "change-um-plan-approval": {
+      const state = z.coerce.boolean().safeParse(formData.get("state"));
+      const shiftnum = shiftNumberSchema.safeParse(formData.get("shiftnumber"));
+
+      if (!state.success) {
+        return { status: "invalid state" };
+      }
+
+      if (!shiftnum.success) {
+        return { status: "invalid shift" };
+      }
+
+      try {
+        await prisma.shift.update({
+          where: { shiftNumber: shiftnum.data },
+          data: { approvedByUM: state.data },
+        });
+      } catch (e) {
+        if (e instanceof Prisma.PrismaClientKnownRequestError) {
+          return {
+            status: `${e.code}: ${e.message}`,
+          };
+        }
+
+        return {
+          status: e instanceof Error ? e.message : String(e),
+        };
+      }
+
+      revalidateTag(`shift:number:${shiftnum.data}`, { expire: 0 });
+
+      return { status: "! changed plan um approval" };
+    }
+
     default:
       return { status: "unknown action" };
   }
