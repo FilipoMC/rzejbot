@@ -96,6 +96,51 @@ export function DevForm() {
           <Button type="submit">wyslij</Button>
           <div className="grow"></div>
         </form>
+
+        <br />
+        <div>EMPLOYEE STUFF</div>
+
+        <form action={formAction} className="flex gap-2">
+          <span>Revoke emp access</span>
+          <input type="hidden" name="action" value="revoke-emp-access" />
+          <Input
+            type="text"
+            name="emp"
+            className="w-50"
+            placeholder="discord id/nameic"
+          />
+          <Button type="submit">wyslij</Button>
+          <div className="grow"></div>
+        </form>
+
+        <br />
+        <div>SHIFT STUFF</div>
+
+        <form action={formAction} className="flex gap-2">
+          <span>Shorten employees shift by x min</span>
+          <input type="hidden" name="action" value="shorten-emp-shift" />
+          <Input
+            type="text"
+            name="shiftnumber"
+            className="w-50"
+            placeholder="shift number"
+          />
+          <Input
+            type="text"
+            name="emp"
+            className="w-60"
+            placeholder="emp name ic or dc id"
+          />
+          <Input
+            type="number"
+            name="amount"
+            className="w-20"
+            defaultValue={1}
+            placeholder="amount"
+          />
+          <Button type="submit">wyslij</Button>
+          <div className="grow"></div>
+        </form>
       </fieldset>
     </>
   );

@@ -1,7 +1,12 @@
 "use server";
 
 import { requireEmployee } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
+import { Prisma } from "@prisma/client";
+import { employeeIdentifierSchema } from "@shared/zod/employeeSchemas";
+import { shiftNumberSchema } from "@shared/zod/shiftSchemas";
 import { revalidateTag } from "next/cache";
+import z from "zod";
 
 export type ActionState = {
   status: string;
@@ -30,7 +35,7 @@ export async function devAction(
 
       if (!format.includes("{}")) {
         revalidateTag(format, { expire: 0 });
-        return { status: "" };
+        return { status: "! cache invalidated" };
       }
 
       if (typeof cache !== "string" || !cache.trim()) {
@@ -39,7 +44,119 @@ export async function devAction(
 
       revalidateTag(format.replace("{}", cache), { expire: 0 });
 
-      return { status: "" };
+      return { status: "! cache invalidated" };
+    }
+
+    case "revoke-emp-access": {
+      const empIdentifier = employeeIdentifierSchema.safeParse(
+        formData.get("emp"),
+      );
+
+      if (!empIdentifier.success) {
+        return { status: "invalid employee" };
+      }
+
+      const where =
+        empIdentifier.data?.discordId ?
+          ({
+            discordId: empIdentifier.data.discordId,
+          } satisfies Prisma.EmployeeWhereInput)
+        : ({
+            nameIC: empIdentifier.data?.nameIC ?? "",
+          } satisfies Prisma.EmployeeWhereInput);
+
+      try {
+        await prisma.employee.update({
+          where,
+          data: { active: false },
+        });
+      } catch (e) {
+        if (e instanceof Prisma.PrismaClientKnownRequestError) {
+          return {
+            status: `${e.code}: ${e.message}`,
+          };
+        }
+
+        return {
+          status: e instanceof Error ? e.message : String(e),
+        };
+      }
+
+      revalidateTag("employees", { expire: 0 });
+
+      return { status: "! employee access revoked" };
+    }
+
+    case "shorten-emp-shift": {
+      const empIdentifier = employeeIdentifierSchema.safeParse(
+        formData.get("emp"),
+      );
+      const shiftnum = shiftNumberSchema.safeParse(formData.get("shiftnumber"));
+      const amount = z.coerce.number().safeParse(formData.get("amount"));
+
+      if (!empIdentifier.success) {
+        return { status: "invalid emp" };
+      }
+
+      if (!shiftnum.success) {
+        return { status: "invalid shift" };
+      }
+
+      if (!amount.success) {
+        return { status: "invalid amount" };
+      }
+
+      const employeeWhere =
+        empIdentifier.data?.discordId ?
+          ({
+            discordId: empIdentifier.data.discordId,
+          } satisfies Prisma.EmployeeWhereInput)
+        : ({
+            nameIC: empIdentifier.data?.nameIC ?? "",
+          } satisfies Prisma.EmployeeWhereInput);
+
+      try {
+        const log = await prisma.shiftEmployeeLog.findFirst({
+          where: {
+            employee: employeeWhere,
+            shift: { shiftNumber: shiftnum.data },
+          },
+        });
+
+        if (!log) {
+          throw new Error("Log not found");
+        }
+
+        if (log.clockedTime === null) {
+          throw new Error("Employee not clocked");
+        }
+
+        await prisma.shiftEmployeeLog.update({
+          where: {
+            shiftId_employeeId: {
+              employeeId: log.employeeId,
+              shiftId: log.shiftId,
+            },
+          },
+          data: {
+            clockedTime: log.clockedTime - amount.data,
+          },
+        });
+      } catch (e) {
+        if (e instanceof Prisma.PrismaClientKnownRequestError) {
+          return {
+            status: `${e.code}: ${e.message}`,
+          };
+        }
+
+        return {
+          status: e instanceof Error ? e.message : String(e),
+        };
+      }
+
+      revalidateTag(`shiftReport:number:${shiftnum.data}`, { expire: 0 });
+
+      return { status: "! removed x minutes from clocked time" };
     }
 
     default:
