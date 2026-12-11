@@ -47,11 +47,15 @@ export async function devAction(
       return { status: "! cache invalidated" };
     }
 
-    case "revoke-emp-access": {
+    case "change-emp-access": {
+      const state = z.coerce.boolean().safeParse(formData.get("state"));
       const empIdentifier = employeeIdentifierSchema.safeParse(
         formData.get("emp"),
       );
 
+      if (!state.success) {
+        return { status: "invalid state" };
+      }
       if (!empIdentifier.success) {
         return { status: "invalid employee" };
       }
@@ -68,7 +72,7 @@ export async function devAction(
       try {
         await prisma.employee.update({
           where,
-          data: { active: false },
+          data: { active: state.data },
         });
       } catch (e) {
         if (e instanceof Prisma.PrismaClientKnownRequestError) {
@@ -84,7 +88,7 @@ export async function devAction(
 
       revalidateTag("employees", { expire: 0 });
 
-      return { status: "! employee access revoked" };
+      return { status: "! employee access changed" };
     }
 
     case "shorten-emp-shift": {
