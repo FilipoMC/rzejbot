@@ -101,13 +101,19 @@ export function DevForm() {
         <div>EMPLOYEE STUFF</div>
 
         <form action={formAction} className="flex gap-2">
-          <span>Revoke emp access</span>
-          <input type="hidden" name="action" value="revoke-emp-access" />
+          <span>change emp access</span>
+          <input type="hidden" name="action" value="change-emp-access" />
           <Input
             type="text"
             name="emp"
             className="w-50"
             placeholder="discord id/nameic"
+          />
+          <Input
+            type="text"
+            name="state"
+            className="w-50"
+            placeholder="empty for false, anything true"
           />
           <Button type="submit">wyslij</Button>
           <div className="grow"></div>
