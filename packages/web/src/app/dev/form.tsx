@@ -1,0 +1,102 @@
+"use client";
+
+import { useActionState } from "react";
+import { Input } from "@/components/ui/input";
+import { devAction } from "./actions";
+import { Button } from "@/components/ui/button";
+
+const initialState = { status: "" };
+
+export function DevForm() {
+  const [state, formAction, pending] = useActionState(devAction, initialState);
+
+  return (
+    <>
+      {!state.status || state.status.startsWith("!") ?
+        <div className="self-center px-5 py-1 rounded-lg text-center items-center flex flex-col justify-center">
+          {state.status.replace("!", "").trim() || "wszystko jest ok"}
+        </div>
+      : <div className="bg-rose-700 text-white self-center px-5 py-1 rounded-lg text-center items-center flex flex-col justify-center">
+          {state.status}
+        </div>
+      }
+      <div className="h-3"></div>
+
+      <fieldset disabled={pending} className="contents">
+        <div>CACHE INVALIDATION</div>
+
+        <form action={formAction} className="flex gap-2">
+          <span>Zmiana number cache</span>
+          <input type="hidden" name="action" value="invalidate-cache" />
+          <input type="hidden" name="format" value="shift:number:{}" />
+          <Input
+            type="text"
+            name="cache"
+            className="w-50"
+            placeholder="shift number"
+          />
+          <Button type="submit">wyslij</Button>
+          <div className="grow"></div>
+        </form>
+
+        <form action={formAction} className="flex gap-2">
+          <span>Zmiana id cache</span>
+          <input type="hidden" name="action" value="invalidate-cache" />
+          <input type="hidden" name="format" value="shift:id:{}" />
+          <Input
+            type="text"
+            name="cache"
+            className="w-50"
+            placeholder="shift id"
+          />
+          <Button type="submit">wyslij</Button>
+          <div className="grow"></div>
+        </form>
+
+        <form action={formAction} className="flex gap-2">
+          <span>Zmiana raport number cache</span>
+          <input type="hidden" name="action" value="invalidate-cache" />
+          <input type="hidden" name="format" value="shiftReport:number:{}" />
+          <Input
+            type="text"
+            name="cache"
+            className="w-50"
+            placeholder="shift number"
+          />
+          <Button type="submit">wyslij</Button>
+          <div className="grow"></div>
+        </form>
+
+        <form action={formAction} className="flex gap-2">
+          <span>Zmiana raport id cache</span>
+          <input type="hidden" name="action" value="invalidate-cache" />
+          <input type="hidden" name="format" value="shiftReport:id:{}" />
+          <Input
+            type="text"
+            name="cache"
+            className="w-50"
+            placeholder="shift id"
+          />
+          <Button type="submit">wyslij</Button>
+          <div className="grow"></div>
+        </form>
+
+        <form action={formAction} className="flex gap-2">
+          <span>Employees cache</span>
+          <input type="hidden" name="action" value="invalidate-cache" />
+          <input type="hidden" name="format" value="employees" />
+          <Button type="submit">wyslij</Button>
+          <div className="grow"></div>
+        </form>
+
+        <form action={formAction} className="flex gap-2">
+          <span>all cache</span>
+          <input type="hidden" name="action" value="invalidate-cache" />
+          <input type="hidden" name="format" value="all" />
+          <Button type="submit">wyslij</Button>
+          <div className="grow"></div>
+        </form>
+      </fieldset>
+    </>
+  );
+}
