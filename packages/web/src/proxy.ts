@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "./lib/auth";
 
-const PUBLIC_API_PATHS = ["/api/auth"];
+const PUBLIC_API_PATHS = ["/api/auth", "/api/devauth"];
 const PUBLIC_API_ENDPOINTS = ["/api/shifts/006"];
 
 export const proxy = auth((request) => {
@@ -10,7 +10,7 @@ export const proxy = auth((request) => {
   if (
     PUBLIC_API_PATHS.some(
       (public_path) =>
-        pathname === public_path || pathname.startsWith(public_path + "/"),
+        pathname !== public_path && pathname.startsWith(public_path + "/"),
     ) ||
     PUBLIC_API_ENDPOINTS.includes(pathname)
   ) {
