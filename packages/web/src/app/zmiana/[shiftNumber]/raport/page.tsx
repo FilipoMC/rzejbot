@@ -34,7 +34,7 @@ import { requireEmployee } from "@/lib/auth";
 import { sharedConfig } from "@shared/config/config";
 
 async function getShiftReport(number: string) {
-  "use cache";
+  "use cache: remote";
 
   cacheTag("all");
   cacheTag(`shiftReport:number:${number}`);

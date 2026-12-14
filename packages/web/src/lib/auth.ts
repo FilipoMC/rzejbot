@@ -1,6 +1,6 @@
 import NextAuth from "next-auth";
 import Discord from "next-auth/providers/discord";
-import { cacheTag } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { prisma } from "./prisma";
 import { toPlain } from "./utils";
 import { redirect } from "next/navigation";
@@ -10,6 +10,7 @@ async function getEmployees() {
 
   cacheTag("all");
   cacheTag("employees");
+  cacheLife("max");
 
   const employees = await prisma.employee.findMany({
     where: {

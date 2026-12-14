@@ -1,8 +1,10 @@
 import { robloxUsersByUsernamesAPIResponseSchema } from "@shared/zod/roblox/apiResponses";
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 
 export async function getRobloxUsersByIds(ids: number[]) {
-  "use cache";
+  "use cache: remote";
+
+  cacheTag("roblox-users");
   cacheLife("max");
 
   try {

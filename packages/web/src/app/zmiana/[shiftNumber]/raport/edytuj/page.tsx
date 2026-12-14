@@ -100,7 +100,7 @@ const shiftReportSelect = (date: Date) => {
 };
 
 async function getShiftReport(number: string) {
-  "use cache";
+  "use cache: remote";
   cacheTag("all");
   cacheTag(`shiftReport:number:${number}`);
   cacheTag(`shiftReportEdit:number:${number}`);

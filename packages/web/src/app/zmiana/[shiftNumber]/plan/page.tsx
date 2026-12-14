@@ -20,7 +20,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 async function getShift(number: string) {
-  "use cache";
+  "use cache: remote";
   cacheTag("all");
   cacheTag(`shift:number:${number}`);
   cacheLife("max");
