@@ -39,7 +39,7 @@ export async function POST(
   try {
     const employees = await prisma.employee.findMany({
       select: { discordId: true, id: true, nameIC: true, system: true },
-      where: { active: true },
+      where: { AND: [{ active: true }, { role: { not: "Guest" } }] },
     });
 
     const discordIds = body.employees

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "./lib/auth";
 
 const PUBLIC_API_PATHS = ["/api/auth", "/api/devauth"];
-const PUBLIC_API_ENDPOINTS = ["/api/shifts/006"];
+const PUBLIC_API_ENDPOINTS = ["/api/shifts/006", "/api/query"];
 
 export const proxy = auth((request) => {
   const pathname = request.nextUrl.pathname;
