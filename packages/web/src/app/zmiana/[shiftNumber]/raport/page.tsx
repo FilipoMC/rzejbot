@@ -591,7 +591,7 @@ export async function RaportZmianyComponent({
                 <TableRow key={idx}>
                   <TableCell>{idx + 1}</TableCell>
                   <TableCell className="text-center">
-                    {accident.description}
+                    <RichText>{accident.description}</RichText>
                   </TableCell>
                 </TableRow>
               ))}

@@ -1,6 +1,6 @@
 "use server";
 
-import { requireEmployee } from "@/lib/auth";
+import { getCurrentEmployee } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { employeeIdentifierSchema } from "@shared/zod/employeeSchemas";
@@ -16,9 +16,9 @@ export async function devAction(
   _prevState: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  const employee = await requireEmployee();
+  const employee = await getCurrentEmployee();
 
-  if (employee.role !== "Dev") {
+  if (employee?.role !== "Dev") {
     return { status: "no perms lol" };
   }
 

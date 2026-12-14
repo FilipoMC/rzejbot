@@ -27,6 +27,9 @@ async function getEmployees() {
   return toPlain(employees);
 }
 
+/**
+ * @returns employee if it exists, null if it doesn't
+ */
 export async function getCurrentEmployee() {
   const session = await auth();
 
