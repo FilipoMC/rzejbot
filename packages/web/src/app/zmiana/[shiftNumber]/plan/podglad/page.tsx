@@ -9,7 +9,7 @@ import { requireEmployee } from "@/lib/auth";
 import { isManager } from "@/lib/employee";
 
 async function getShiftPlan(number: string) {
-  "use cache";
+  "use cache: remote";
   cacheTag("all");
   cacheTag(`shift:number:${number}`);
   cacheLife("max");
