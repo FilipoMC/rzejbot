@@ -6,7 +6,7 @@ import { toPlain } from "./utils";
 import { redirect } from "next/navigation";
 
 async function getEmployees() {
-  "use cache";
+  "use cache: remote";
 
   cacheTag("all");
   cacheTag("employees");

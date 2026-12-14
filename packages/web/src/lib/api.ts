@@ -2,7 +2,7 @@ import { robloxUsersByUsernamesAPIResponseSchema } from "@shared/zod/roblox/apiR
 import { cacheLife, cacheTag } from "next/cache";
 
 export async function getRobloxUsersByIds(ids: number[]) {
-  "use cache: remote";
+  "use cache";
 
   cacheTag("roblox-users");
   cacheLife("max");
