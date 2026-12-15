@@ -90,6 +90,7 @@ export const loaPostSchema = z.object({
   dateStart: z.optional(anyDateSchema),
   duration: z.int().positive(),
   reason: z.string(),
+  approvedByDiscordId: snowflakeSchema.optional(),
 });
 
 export const employeeWithChangesPostSchema = z.object({
