@@ -5,9 +5,12 @@ import {
   EmbedBuilder,
   Message,
   MessageFlags,
+  ChatInputCommandInteraction,
+  ActionRowBuilder,
+  AnyComponentBuilder,
 } from "discord.js";
 import * as embeds from "@/utils/embeds";
-import { MiddlewareContext } from "commandkit";
+import { ButtonKit, MiddlewareContext } from "commandkit";
 import { throwLogger } from "./logger/loggingUtils";
 
 async function conditionalReply(
@@ -26,14 +29,14 @@ async function conditionalReply(
     if (!interaction.isRepliable()) {
       return;
     }
-
     if (interaction.replied || interaction.deferred) {
       if (!useFollowUp) {
-        await interaction.editReply({ embeds: [embed] });
+        await interaction.editReply({ embeds: [embed], components: [] });
       } else {
         await interaction.followUp({
           embeds: [embed],
           flags: MessageFlags.Ephemeral,
+          components: [],
         });
       }
       return;
@@ -42,12 +45,14 @@ async function conditionalReply(
         await interaction.reply({
           embeds: [embed],
           flags: MessageFlags.Ephemeral,
+          components: [],
         });
 
         return;
       } else {
         await interaction.reply({
           embeds: [embed],
+          components: [],
         });
 
         return;
@@ -59,7 +64,7 @@ async function conditionalReply(
 
       return;
     }
-    await message.reply({ embeds: [embed] });
+    await message.reply({ embeds: [embed], components: [] });
   }
 }
 

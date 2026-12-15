@@ -66,8 +66,8 @@ export const employeeChangePostAPIResponseSchema = z.object({
 export const loaAPIResponseSchema = z.array(
   z.object({
     id: z.number().positive(),
-    dateStart: isoDateStringSchema,
-    duration: z.number().positive(),
+    startDate: isoDateStringSchema,
+    endDate: isoDateStringSchema,
     reason: z.string(),
     employeeId: z.number().positive(),
     employee: z.object({

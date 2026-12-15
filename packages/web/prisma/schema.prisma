@@ -131,8 +131,8 @@ model LOA {
   id       Int      @id @default(autoincrement())
   employee Employee @relation("EmpLOAs", fields: [employeeId], references: [id])
 
-  dateStart  DateTime @default(now())
-  duration   Int
+  startDate  DateTime  @default(now())
+  endDate    DateTime 
   reason     String
   approvedBy Employee? @relation("LOAsIssued", fields: [approvedByEmployeeId], references: [id])
 
