@@ -77,7 +77,8 @@ export const loaAPIResponseSchema = z.array(
       .object({
         discordId: snowflakeSchema,
       })
-      .optional(),
+      .optional()
+      .nullable(),
 
     updatedAt: isoDateStringSchema,
     createdAt: isoDateStringSchema,

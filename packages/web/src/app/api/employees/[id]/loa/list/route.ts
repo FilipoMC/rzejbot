@@ -12,6 +12,9 @@ export async function GET(
       employee: { select: { discordId: true } },
       approvedBy: { select: { discordId: true } },
     },
+    orderBy: {
+      startDate: "desc",
+    },
   });
 
   if (!res) {

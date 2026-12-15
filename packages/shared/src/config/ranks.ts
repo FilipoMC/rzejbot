@@ -283,7 +283,7 @@ export const shortRankNames = new Map(
 );
 
 export const shortAcademicTitleNames = {
-  Profesor: "prof.",
+  Profesor: "prof. dr hab.",
   "Doktor Habilitowany": "dr hab.",
   Doktor: "dr",
 } satisfies Record<

@@ -132,7 +132,7 @@ model LOA {
   employee Employee @relation("EmpLOAs", fields: [employeeId], references: [id])
 
   startDate  DateTime  @default(now())
-  endDate    DateTime 
+  endDate    DateTime
   reason     String
   approvedBy Employee? @relation("LOAsIssued", fields: [approvedByEmployeeId], references: [id])
 
