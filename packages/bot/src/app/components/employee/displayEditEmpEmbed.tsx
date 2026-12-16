@@ -45,6 +45,7 @@ import { addChangesModal, addChangesModalHandler } from "./addChangesModal";
 import { employeeEditModal } from "./addEditModal";
 import { editCommitteesHandler } from "./editCommittees";
 import { CommandkitBullshitHandler } from "@/utils/classes/bullshitHandler";
+import { listEmployeeLoasHandler } from "./listEmployeeLoas";
 
 const HandleModalBullshit = new CommandkitBullshitHandler<ModalKit>();
 const HandleButtonBullshit = new CommandkitBullshitHandler<ButtonKit>();
@@ -196,12 +197,16 @@ export async function displayEditEmpEmbed(
       Zmiany w rangach pracownika
     </Button>
   );
-  // const aRow = new ActionRowBuilder<ButtonKit>().addComponents([
-  //   empEditButton,
-  //   addChangesButton,
-  //   // TODO: fix
-  //   committeeButtons[0],
-  // ]);
+
+  const listLoaBtn = (
+    <Button
+      customId={`empdisplay-${interaction.user.id}`}
+      style={ButtonStyle.Primary}
+      onClick={listEmployeeLoasHandler(employee, interaction)}
+    >
+      Wyświetl Urlopy
+    </Button>
+  );
   const aRow: Array<ButtonKit[]> = [[], [], [], [], []];
   committeeButtons.unshift(empEditButton, addChangesButton);
   committeeButtons.forEach((button, i) => {
@@ -213,10 +218,15 @@ export async function displayEditEmpEmbed(
     );
     throw "nie";
   }
-  HandleButtonBullshit.replaceOldCollector(
-    interaction.user.id,
-    committeeButtons,
-  );
+
+  if (attachEditButtons) {
+    HandleButtonBullshit.replaceOldCollector(
+      interaction.user.id,
+      committeeButtons,
+    );
+  } else {
+    HandleButtonBullshit.replaceOldCollector(interaction.user.id, listLoaBtn);
+  }
 
   const components = aRow.reduce(
     (prev: Array<ActionRowBuilder<ButtonKit>>, row) => {
@@ -229,10 +239,17 @@ export async function displayEditEmpEmbed(
   );
   //#endregion
 
-  // Logger.debug(JSON.stringify(Object.fromEntries(additionalRoles), null, 2));
   const additionalRolesFormatted = additionalRoles
     .entries()
     .toArray()
+    .filter(
+      ([group]) =>
+        !(
+          ["Stopnie I Tytuły"] satisfies Array<
+            keyof typeof rankGroups
+          > as string[]
+        ).includes(group),
+    )
     .map(([group, roles]) => {
       return `**${group}**\n${roles.join("\n")}\n`;
     });
@@ -255,7 +272,11 @@ export async function displayEditEmpEmbed(
         ].join("\n"),
       },
     ]);
-  const compos = attachEditButtons ? components : [];
+
+  const compos =
+    attachEditButtons ? components : (
+      [new ActionRowBuilder<ButtonKit>().setComponents(listLoaBtn)]
+    );
   await interaction.editReply({
     content: null,
     embeds: [embed],
