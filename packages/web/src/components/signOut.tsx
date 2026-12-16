@@ -10,7 +10,7 @@ export function SignOut() {
       }}
     >
       <button type="submit">
-        <SquareArrowRightExit className="h-5" />
+        <SquareArrowRightExit className="h-5 hover:cursor-pointer" />
       </button>
     </form>
   );

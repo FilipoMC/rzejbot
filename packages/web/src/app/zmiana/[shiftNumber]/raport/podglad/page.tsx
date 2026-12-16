@@ -9,7 +9,7 @@ import { notFound, redirect } from "next/navigation";
 import { RaportZmianyComponent } from "../page";
 
 async function getShiftReport(number: string) {
-  "use cache";
+  "use cache: remote";
   cacheTag("all");
   cacheTag(`shiftReport:number:${number}`);
   cacheTag(`shiftReportEdit:number:${number}`);

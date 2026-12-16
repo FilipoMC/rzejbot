@@ -63,16 +63,24 @@ export const employeeChangePostAPIResponseSchema = z.object({
   employee: employeeAPIResponseSchema,
 });
 
-export const loaAPIResponseSchema = z.object({
-  id: z.number().positive(),
-  dateStart: isoDateStringSchema,
-  duration: z.number().positive(),
-  reason: z.string(),
-  employeeId: z.number().positive(),
-  employee: z.object({
-    discordId: snowflakeSchema,
-  }),
+export const loaAPIResponseSchema = z.array(
+  z.object({
+    id: z.number().positive(),
+    startDate: isoDateStringSchema,
+    endDate: isoDateStringSchema,
+    reason: z.string(),
+    employeeId: z.number().positive(),
+    employee: z.object({
+      discordId: snowflakeSchema,
+    }),
+    approvedBy: z
+      .object({
+        discordId: snowflakeSchema,
+      })
+      .optional()
+      .nullable(),
 
-  updatedAt: isoDateStringSchema,
-  createdAt: isoDateStringSchema,
-});
+    updatedAt: isoDateStringSchema,
+    createdAt: isoDateStringSchema,
+  }),
+);

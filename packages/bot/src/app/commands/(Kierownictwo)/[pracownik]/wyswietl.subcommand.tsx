@@ -19,6 +19,11 @@ export const command: CommandData = {
       type: ApplicationCommandOptionType.User,
       required: true,
     },
+    {
+      name: "ephemeral",
+      description: "Czy wiadomość ma być ukryta po wysłaniu?",
+      type: ApplicationCommandOptionType.Boolean,
+    },
   ],
 };
 
@@ -26,7 +31,7 @@ export const chatInput: ChatInputCommand = async ({ interaction }) => {
   await loading({
     interactionOrMsg: interaction,
     description: "Ładowanie karty pracownika",
-    ephemeral: true,
+    ephemeral: interaction.options.getBoolean("ephemeral", false) ?? true,
   });
 
   const user = interaction.options.getUser("uzytkownik", true);
@@ -38,13 +43,13 @@ export const chatInput: ChatInputCommand = async ({ interaction }) => {
     if (employee.status === "apiError" && employee.errorStatus === "notFound") {
       await failedToExecute({
         interactionOrMsg: interaction,
-        description: employee.errorStatus,
+        description:
+          "Wybrany użytkownik nie jest ani nie był pracownikiem ŻEJ.",
       });
     } else if (employee.status === "badArgument") {
       await failedToExecute({
         interactionOrMsg: interaction,
-        description:
-          "Wybrany użytkownik nie jest ani nie był pracownikiem ŻEJ.",
+        description: String(employee.error),
       });
     } else {
       await commandError({

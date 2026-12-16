@@ -1,6 +1,6 @@
 "use server";
 
-import { auth, getEmployeeById } from "@/lib/auth";
+import { getCurrentEmployee } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { formSchema } from "@/zod/shiftReportEditFormSchema";
 import _ from "lodash";
@@ -20,9 +20,7 @@ export async function submitEditShiftReportForm(
       .tuple([z.string(), inputFormSchema])
       .parse([shiftNumber, content]);
 
-    const session = await auth();
-
-    const employee = await getEmployeeById(Number(session?.user?.id));
+    const employee = await getCurrentEmployee();
 
     if (!employee) {
       throw "ok bro";

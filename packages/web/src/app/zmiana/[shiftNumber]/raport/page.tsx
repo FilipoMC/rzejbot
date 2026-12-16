@@ -34,7 +34,7 @@ import { requireEmployee } from "@/lib/auth";
 import { sharedConfig } from "@shared/config/config";
 
 async function getShiftReport(number: string) {
-  "use cache";
+  "use cache: remote";
 
   cacheTag("all");
   cacheTag(`shiftReport:number:${number}`);
@@ -591,7 +591,7 @@ export async function RaportZmianyComponent({
                 <TableRow key={idx}>
                   <TableCell>{idx + 1}</TableCell>
                   <TableCell className="text-center">
-                    {accident.description}
+                    <RichText>{accident.description}</RichText>
                   </TableCell>
                 </TableRow>
               ))}

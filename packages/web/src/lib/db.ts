@@ -1,3 +1,5 @@
+import "server-only";
+
 import { mainRanks } from "@shared/config/ranks";
 import { prisma } from "./prisma";
 

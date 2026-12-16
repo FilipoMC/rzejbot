@@ -29,10 +29,14 @@ export async function POST(
         employee: {
           connect: { discordId: id, system: false },
         },
+        approvedBy: {
+          connect: { discordId: body.approvedByDiscordId, system: false },
+        },
         ...body,
       },
       include: {
         employee: { select: { discordId: true } },
+        approvedBy: { select: { discordId: true } },
       },
     });
 
