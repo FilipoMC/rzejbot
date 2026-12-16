@@ -14,7 +14,7 @@ async function getEmployees() {
 
   const employees = await prisma.employee.findMany({
     where: {
-      active: true,
+      OR: [{ active: true }, { role: "Guest" }],
     },
     include: {
       employeeChanges: {
