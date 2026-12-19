@@ -9,7 +9,7 @@ export default function RichTextUtilPage() {
   const [output, setOutput] = useState("");
 
   return (
-    <div className="flex flex-col w-full max-w-200 self-center items-center gap-10 mt-10">
+    <div className="flex flex-col w-full max-w-200 self-center items-center gap-10 mt-10 mb-10">
       <Textarea
         required
         onChange={(e) => {

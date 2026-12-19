@@ -22,6 +22,9 @@ export const kvKeys = {
     devlockActive: "devlock",
     abortSpamPing: "abort-spam-ping",
   },
+  taskCancelStatus: {
+    shift: (number: string) => `task-cancel-prepare-shift-briefing:${number}`,
+  },
   other: {
     activeShiftHostId: "active-shift-host",
     shiftPlanEventDescription: (number: string) =>

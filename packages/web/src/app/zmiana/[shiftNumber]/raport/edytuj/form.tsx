@@ -1,5 +1,6 @@
 "use client";
 
+import FormatDate from "@/components/formatDate";
 import LoadingSpinner from "@/components/loadingSpinner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -263,7 +264,11 @@ export function EdytujZmianeForm({
           <TableHeader>
             <TableRow noHover={true}>
               <TableHead className="w-min mr-0 px-0"></TableHead>
-              <TableHead className="pl-0 text-center">Stanowisko</TableHead>
+              <TableHead className="pl-0 text-center">
+                <span className="hidden sm:block">Wejście</span>
+                <span className="sm:hidden">We</span>
+              </TableHead>
+              <TableHead className="text-center">Stanowisko</TableHead>
               <TableHead className="text-center">Operator</TableHead>
               <TableHead className="text-center">Tryb</TableHead>
               <TableHead className="text-center">
@@ -300,6 +305,12 @@ export function EdytujZmianeForm({
                       )}
                     </TableCell>
                     <TableCell className="text-center pl-0">
+                      <FormatDate
+                        date={station.operators[0].time}
+                        format="HH:mm"
+                      />
+                    </TableCell>
+                    <TableCell className="text-center">
                       {station.station}
                     </TableCell>
                     <TableCell className="text-center">
@@ -355,6 +366,12 @@ export function EdytujZmianeForm({
                         >
                           <TableCell className="px-0 mx-0"></TableCell>
                           <TableCell className="text-center pl-0">
+                            <FormatDate
+                              date={station.operators[0].time}
+                              format="HH:mm"
+                            />
+                          </TableCell>
+                          <TableCell className="text-center">
                             {station.station}
                           </TableCell>
                           <TableCell className="text-center">

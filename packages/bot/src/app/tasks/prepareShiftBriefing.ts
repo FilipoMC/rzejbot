@@ -1,14 +1,12 @@
-import { task } from "@commandkit/tasks";
-import { sendShiftManageEmbed } from "../components/zmiana/manageShiftEmbed/index";
-import { ApiHelper } from "@/helper/apiHelper";
 import { shiftEventName } from "@/config/script";
+import { task } from "@commandkit/tasks";
 import { GuildScheduledEventStatus } from "discord.js";
-import { Logger } from "commandkit";
+import { sendShiftManageEmbed } from "../components/zmiana/manageShiftEmbed/index";
+import kv from "@/utils/kv";
+import { kvKeys } from "@/config/other";
 
 export interface PrepareShiftBriefingTaskData {
-  shiftIdentifier: NonNullable<
-    Parameters<typeof sendShiftManageEmbed>["0"]["shiftIdentifier"]
-  >;
+  shiftIdentifier: { number: string };
   guildId: string;
 }
 
@@ -16,20 +14,17 @@ export default task<PrepareShiftBriefingTaskData>({
   name: "prepare-shift-briefing",
   async execute(ctx) {
     const { shiftIdentifier, guildId } = ctx.data;
-    Logger.warn(ctx);
 
-    let shiftNumber;
+    const shiftNumber = shiftIdentifier.number;
 
-    if ("number" in shiftIdentifier) {
-      shiftNumber = shiftIdentifier.number;
-    } else {
-      const res = await ApiHelper.shifts.getById(shiftIdentifier.id);
-      if (res.status === "ok") {
-        shiftNumber = res.data.shiftNumber;
-      } else {
-        shiftNumber = null;
-      }
+    const kvKey = kvKeys.taskCancelStatus.shift(shiftNumber);
+
+    if (kv.get(kvKey)) {
+      kv.delete(kvKey);
+      return;
     }
+
+    kv.set(kvKey, true);
 
     if (shiftNumber) {
       const guild = await ctx.client.guilds.fetch(guildId);
@@ -45,5 +40,7 @@ export default task<PrepareShiftBriefingTaskData>({
       shiftIdentifier,
       client: ctx.client,
     });
+
+    kv.delete(kvKey);
   },
 });

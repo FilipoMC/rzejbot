@@ -17,7 +17,10 @@ export const message: MessageCommand = ({ message }) => {
 export const metadata: CustomCommandMetadata = {
   skipLocalMiddleware: true,
   permissions: {
-    allowedRoles: [rankGroups["Kierownictwo Elektrowni"].id],
+    allowedRoles: [
+      rankGroups["Kierownictwo Elektrowni"].id,
+      rankGroups["Kierownictwo Bloków"].id,
+    ],
   },
   devSkipPermsCheck: true,
 };
