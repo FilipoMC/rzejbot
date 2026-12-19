@@ -173,7 +173,7 @@ export const chatInput: ChatInputCommand = async ({ interaction }) => {
     }
 
     await channel.send(
-      `**${res.data.shiftNumber}** - edytowano ${hyperlink("plan zmiany", websitePages.shiftPlan(res.data.shiftNumber))}\n-# ||${roleMention(mainRanks["Główny Inżynier Elektrowni"])}||`,
+      `**${res.data.shiftNumber}** - edytowano ${hyperlink("plan zmiany", (res.data.approved ? websitePages.shiftPlan : websitePages.shiftPlanPreview)(res.data.shiftNumber))}\n-# ||${roleMention(mainRanks["Główny Inżynier Elektrowni"])}||`,
     );
 
     await commandSuccess({

@@ -56,7 +56,11 @@ export const message: MessageCommand = async (ctx) => {
   });
 
   if (action !== "UNSET") {
-    kv.set(kvKeys.flags.devlockActive, nextState);
+    if (nextState === false) {
+      kv.delete(kvKeys.flags.devlockActive);
+    } else {
+      kv.set(kvKeys.flags.devlockActive, true);
+    }
   }
   updateBotPresence(client);
 
