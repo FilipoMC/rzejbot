@@ -307,7 +307,7 @@ export function EdytujZmianeForm({
                     </TableCell>
                     <TableCell className="text-center pl-0">
                       <FormatDate
-                        date={station.operators[0].time}
+                        date={station.operators.at(-1)!.time}
                         format="HH:mm"
                       />
                     </TableCell>
@@ -367,10 +367,7 @@ export function EdytujZmianeForm({
                         >
                           <TableCell className="px-0 mx-0"></TableCell>
                           <TableCell className="text-center pl-0">
-                            <FormatDate
-                              date={station.operators[0].time}
-                              format="HH:mm"
-                            />
+                            <FormatDate date={operator.time} format="HH:mm" />
                           </TableCell>
                           <TableCell className="text-center">
                             {station.station}
