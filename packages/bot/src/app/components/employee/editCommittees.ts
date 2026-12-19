@@ -17,14 +17,6 @@ function compareCommittees(
   newCommittees: OtherEmployeeRanks[],
   gettingChanged: Array<keyof typeof rankGroups>,
 ) {
-  Logger.warn([
-    "comparecommitt func\n",
-    currentCommittees,
-    "\n\n",
-    newCommittees,
-    "\n\n",
-    gettingChanged,
-  ]);
   const final: OtherEmployeeRanks[] = [];
   const all = [...new Set([...currentCommittees, ...newCommittees])];
   while (all.length > 0) {
@@ -48,22 +40,18 @@ function compareCommittees(
     );
     switch (true) {
       case OY && NY:
-        Logger.log("OY && NY");
         final.push(e);
         break;
       case OY && NO && !isGettingChanged:
-        Logger.log("OY && NO && !isGettingChanged");
         final.push(e);
         break;
       case OY && NO && isGettingChanged:
-        Logger.log("OY && NO && isGettingChanged");
         break;
       case NY && ON:
-        Logger.log("NY && ON");
         final.push(e);
         break;
       default:
-        Logger.error("unexp case");
+        Logger.error("unexp case in editcommittees handler");
     }
   }
 
@@ -140,13 +128,13 @@ export const editCommitteesHandler =
         ...new Set(getGroupsForRank(committee).map((e) => e.group.id)),
       );
     }
-    const rolesToRemove = [...new Set(rolesToRemoveLoop)];
+    // const rolesToRemove = [...new Set(rolesToRemoveLoop)];
     // Logger.debug(["R+", rolesToAdd].join("\n"));
     // Logger.debug(["R-", rolesToRemove].join("\n"));
-    const final = {
-      add: rolesToAdd.filter((e) => !rolesToRemove.includes(e)),
-      rm: rolesToRemove.filter((e) => !rolesToAdd.includes(e)),
-    };
+    // const final = {
+    //   add: rolesToAdd.filter((e) => !rolesToRemove.includes(e)),
+    //   rm: rolesToRemove.filter((e) => !rolesToAdd.includes(e)),
+    // };
     // Logger.debug({
     //   add: final.add.map((e) => `<@&${e}>`),
     //   rm: final.rm.map((e) => `<@&${e}>`),
@@ -161,6 +149,9 @@ export const editCommitteesHandler =
         description:
           "Nawet deweloperzy nie wiedzą jak to jest możliwe, spróbuj ponownie.",
       });
+      Logger.error(
+        "Jakim cudem employeeDc jest undefined???\n" + import.meta.filename,
+      );
       throw "Jakim cudem employeeDc jest undefined???\n" + import.meta.filename;
     }
     // await employeeDc.roles.remove(final.rm);
