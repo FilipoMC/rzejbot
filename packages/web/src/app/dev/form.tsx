@@ -82,6 +82,20 @@ export function DevForm() {
         </form>
 
         <form action={formAction} className="flex gap-2">
+          <span>Employee Cache</span>
+          <input type="hidden" name="action" value="invalidate-cache" />
+          <input type="hidden" name="format" value="employee:discordId:{}" />
+          <Input
+            type="text"
+            name="cache"
+            className="w-50"
+            placeholder="emp discord id"
+          />
+          <Button type="submit">wyslij</Button>
+          <div className="grow"></div>
+        </form>
+
+        <form action={formAction} className="flex gap-2">
           <span>roblox cache</span>
           <input type="hidden" name="action" value="invalidate-cache" />
           <input type="hidden" name="format" value="roblox-users" />
