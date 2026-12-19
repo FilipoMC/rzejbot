@@ -1,3 +1,5 @@
+import { mainRanks } from "./ranks";
+
 export const sharedConfig = {
   timezone: "Europe/Warsaw",
   stations: {
@@ -53,6 +55,18 @@ export const sharedConfig = {
       prettyName: "Wypowiedzenie o porozumieniu stron",
     },
   } satisfies Record<string, { color: string | null; prettyName: string }>,
+  roleColors: {
+    "Dyrektor Elektrowni": "#b90000",
+    "Zastępca Dyrektora Elektrowni": "",
+    "Główny Inżynier Elektrowni": "",
+    "Kierownik Bloków": "#3c2415",
+    "p.o. Kierownika Bloków": "",
+    "Starszy Inżynier Reaktora": "",
+    "Inżynier Reaktora": "",
+    "Operator Reaktora": "",
+    "Starszy Operator Niejądrowy": "",
+    "Operator Niejądrowy": "",
+  } satisfies Record<keyof typeof mainRanks, string>,
 };
 
 const station = (name: keyof typeof sharedConfig.stations) => ({

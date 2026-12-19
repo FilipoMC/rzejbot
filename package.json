@@ -11,6 +11,8 @@
     "clean": "pnpm -r clean",
     "type-check": "pnpm -r exec tsc --noEmit",
     "studio": "pnpm --filter ./packages/web studio",
+    "db-push": "pnpm -F @rzej/web exec prisma db push && pnpm generate",
+    "generate": "pnpm -F @rzej/web exec prisma generate --sql",
     "format": "prettier --write \"packages/**/src/**/*.{js,ts,tsx}\" && pnpm --filter ./packages/web format",
     "precommit": "pnpm type-check && pnpm lint && pnpm format"
   },
