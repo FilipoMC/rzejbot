@@ -242,6 +242,10 @@ export const addChangesModalHandler =
         // case "suspension":  does this even do anything really
         case "termination":
         case "resignation":
+          await ApiHelper.employee.update(employee.discordId, {
+            active: false,
+          });
+          break;
         default:
           break;
       }

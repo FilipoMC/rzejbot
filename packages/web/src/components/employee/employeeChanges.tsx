@@ -22,7 +22,7 @@ import FormatDateOrNA from "../formatDateOrNA";
 import { sharedConfig } from "@shared/config/config";
 import RichText from "../richText";
 
-export function EmployeeChange({
+function EmployeeChange({
   employeeChange,
   prettyChangeType,
 }: {
@@ -68,7 +68,7 @@ export function EmployeeChange({
               </tr>
               <tr>
                 <td className="text-left font-bold pr-3">Powód:</td>
-                <td className="text-left">
+                <td className="text-left whitespace-break-spaces">
                   <RichText>{employeeChange.reason}</RichText>
                 </td>
               </tr>
@@ -177,18 +177,23 @@ export function DisplayEmployeeChanges({
         }
       />
       <CollapsibleContent>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="mx-0 px-0"></TableHead>
-              <TableHead>ID</TableHead>
-              <TableHead>Typ</TableHead>
-              <TableHead>Nowa Rola</TableHead>
-              <TableHead>Powód</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>{empChangesMapped}</TableBody>
-        </Table>
+        {empChangesMapped.length === 0 ?
+          <p className="text-center">
+            <RichText>*Brak Danych*</RichText>
+          </p>
+        : <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="mx-0 px-0"></TableHead>
+                <TableHead>ID</TableHead>
+                <TableHead>Typ</TableHead>
+                <TableHead>Nowa Rola</TableHead>
+                <TableHead>Powód</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>{empChangesMapped}</TableBody>
+          </Table>
+        }
       </CollapsibleContent>
     </Collapsible>
   );

@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader } from "../ui/card";
 import { Badge } from "../ui/badge";
 import { otherRanks, rankGroups } from "@shared/config/ranks";
 import { ChevronsDown, ChevronsUp } from "lucide-react";
+import RichText from "../richText";
 
 const classNames = {
   // test server ranks
@@ -81,7 +82,13 @@ export function AdditionalRolesCollapsible({
           </Button>
         }
       />
-      <CollapsibleContent>{groupMap}</CollapsibleContent>
+      <CollapsibleContent className="pt-2">
+        {groupMap.length === 0 ?
+          <p className="text-center">
+            <RichText>*Brak Danych*</RichText>
+          </p>
+        : groupMap}
+      </CollapsibleContent>
     </Collapsible>
   );
 }

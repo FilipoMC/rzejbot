@@ -56,17 +56,20 @@ export const sharedConfig = {
     },
   } satisfies Record<string, { color: string | null; prettyName: string }>,
   roleColors: {
-    "Dyrektor Elektrowni": "#b90000",
-    "Zastępca Dyrektora Elektrowni": "",
-    "Główny Inżynier Elektrowni": "",
-    "Kierownik Bloków": "#3c2415",
-    "p.o. Kierownika Bloków": "",
-    "Starszy Inżynier Reaktora": "",
-    "Inżynier Reaktora": "",
-    "Operator Reaktora": "",
-    "Starszy Operator Niejądrowy": "",
-    "Operator Niejądrowy": "",
-  } satisfies Record<keyof typeof mainRanks, string>,
+    "Dyrektor Elektrowni": { bg: "#b90000", text: null },
+    "Zastępca Dyrektora Elektrowni": { bg: "#ce0404", text: null },
+    "Główny Inżynier Elektrowni": { bg: "#e00000", text: null },
+    "Kierownik Bloków": { bg: "#3c2415", text: null },
+    "p.o. Kierownika Bloków": { bg: "#b64f00", text: null },
+    "Starszy Inżynier Reaktora": { bg: "#a39000", text: null },
+    "Inżynier Reaktora": { bg: "#c3ad00", text: "#000000" },
+    "Operator Reaktora": { bg: "#ffe100", text: "#000000" },
+    "Starszy Operator Niejądrowy": { bg: "#487700", text: null },
+    "Operator Niejądrowy": { bg: "#6bb300", text: null },
+  } satisfies Record<
+    keyof typeof mainRanks,
+    { bg: string; text: string | null }
+  >,
 };
 
 const station = (name: keyof typeof sharedConfig.stations) => ({
