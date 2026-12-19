@@ -386,7 +386,22 @@ export default async function RaportZmiany(
       <Separator className="my-10 max-w-200 self-center" />
       <EdytujZmianeForm
         shiftReport={shiftReport}
-        stationList={employeeStationList}
+        stationList={[
+          {
+            station: "Kierownik Zmiany",
+            operators: [
+              {
+                employeeId: shiftReport.shift.host.id,
+                employeeDiscordId: shiftReport.shift.host.discordId,
+                employeeNameIC: shiftReport.shift.host.nameIC,
+                rating: "-",
+                mode: "-",
+                time: shiftReport.date,
+              },
+            ],
+          },
+          ...employeeStationList,
+        ]}
         doseList={employeeDoseList}
       />
     </div>
