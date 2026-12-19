@@ -42,6 +42,7 @@ type PrismaRes = Prisma.ShiftReportGetPayload<{
   select: {
     goalMet: true;
     summary: true;
+    date: true;
 
     shift: {
       select: {
@@ -287,7 +288,7 @@ export function EdytujZmianeForm({
                     employeeNameIC: shiftReport.shift.host.nameIC,
                     rating: "-",
                     mode: "-",
-                    time: new Date(),
+                    time: shiftReport.date,
                   },
                 ],
               },
