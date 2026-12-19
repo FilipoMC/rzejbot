@@ -29,6 +29,7 @@ import { Badge } from "@/components/ui/badge";
 import { isManager } from "@/lib/employee";
 import { DisplayEmployeeChanges } from "@/components/employee/employeeChanges";
 import { Metadata } from "next";
+import { DisplayLoas } from "@/components/employee/loas";
 
 async function getEmployee(discordId: string) {
   "use cache";
@@ -59,12 +60,17 @@ async function getEmployee(discordId: string) {
       qualification: true,
       loas: {
         select: {
+          approvedBy: true,
+          createdAt: true,
           endDate: true,
+          id: true,
+          reason: true,
+          startDate: true,
+          updatedAt: true,
         },
         orderBy: {
           createdAt: "desc",
         },
-        take: 1,
       },
     },
   });
@@ -137,7 +143,10 @@ export default async function DanePracownikaComponent(
   const academicTitle = employee.committees.filter((e) =>
     (rankGroups["Stopnie I Tytuły"].ranks as string[]).includes(e),
   )[0] as "Profesor" | "Doktor Habilitowany" | "Doktor" | "";
-  const employeeRankColor = `${sharedConfig.roleColors[employee.employeeChanges[0].newRole as keyof typeof mainRanks]}`;
+  const employeeRankColor =
+    sharedConfig.roleColors[
+      employee.employeeChanges[0].newRole as keyof typeof mainRanks
+    ];
 
   return (
     <div className="max-w-190 w-full self-center px-10 mb-15">
@@ -203,8 +212,10 @@ export default async function DanePracownikaComponent(
                 <td className="text-center">
                   {
                     <Badge
-                      style={{ backgroundColor: employeeRankColor }}
-                      className={`text-white`}
+                      style={{
+                        backgroundColor: employeeRankColor.bg,
+                        color: employeeRankColor?.text ?? "white",
+                      }}
                     >
                       {employee.employeeChanges[0].newRole}
                     </Badge>
@@ -308,21 +319,26 @@ export default async function DanePracownikaComponent(
               </div>
             </>
           )}
+
+          {canSessionViewChanges && (
+            <>
+              <Separator className="my-10 max-w-200 self-center" />
+              <div className="max-w-200 w-full flex flex-col gap-3 self-center">
+                <DisplayLoas loas={employee.loas} />
+              </div>
+            </>
+          )}
         </CardContent>
       </Card>
     </div>
   );
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/pracownik/[discordId]/dane">): Promise<Metadata> {
-  const { discordId } = await params;
-
+export async function generateMetadata({}: PageProps<"/pracownik/[discordId]/dane">): Promise<Metadata> {
   return {
-    title: `Panel Wyświetlania Pracownika`,
+    title: `Panel Pracownika`,
     openGraph: {
-      title: `Panel Wyświetlania Pracownika`,
+      title: `Panel Pracownika`,
       siteName: "System teleinformatyczny ŻEJ",
     },
   };
