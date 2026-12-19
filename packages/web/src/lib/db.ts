@@ -9,6 +9,9 @@ import { prisma } from "./prisma";
  */
 export async function getManagers(time: Date) {
   const sideRes = await prisma.employee.findMany({
+    where: {
+      active: true,
+    },
     select: {
       nameIC: true,
       employeeChanges: {
