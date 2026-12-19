@@ -278,21 +278,7 @@ export function EdytujZmianeForm({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {[
-              {
-                station: "Kierownik Zmiany",
-                operators: [
-                  {
-                    employeeDiscordId: shiftReport.shift.host.discordId,
-                    employeeNameIC: shiftReport.shift.host.nameIC,
-                    rating: "-",
-                    mode: "-",
-                    time: new Date(),
-                  },
-                ],
-              },
-              ...employeeStationList,
-            ].map((station, idx) => {
+            {employeeStationList.map((station, idx) => {
               const formStationIdx = idx - 1;
               const lastOpIdx = station.operators.length - 1;
 
@@ -306,7 +292,7 @@ export function EdytujZmianeForm({
                     </TableCell>
                     <TableCell className="text-center pl-0">
                       <FormatDate
-                        date={station.operators[0].time}
+                        date={station.operators.at(-1)!.time}
                         format="HH:mm"
                       />
                     </TableCell>
@@ -366,10 +352,7 @@ export function EdytujZmianeForm({
                         >
                           <TableCell className="px-0 mx-0"></TableCell>
                           <TableCell className="text-center pl-0">
-                            <FormatDate
-                              date={station.operators[0].time}
-                              format="HH:mm"
-                            />
+                            <FormatDate date={operator.time} format="HH:mm" />
                           </TableCell>
                           <TableCell className="text-center">
                             {station.station}
