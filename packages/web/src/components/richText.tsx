@@ -4,10 +4,13 @@ export default function RichText({ children }: { children: string }) {
 
 const styles = {
   "**": "strong",
+  "*": "em",
   __: "u",
-  "``": "em",
+  _: "em",
   "~~": "s",
 } as const;
+
+const markers = Object.keys(styles).sort((a, b) => b.length - a.length);
 
 function parse(text: string): React.ReactNode[] {
   const result: React.ReactNode[] = [];
@@ -22,19 +25,21 @@ function parse(text: string): React.ReactNode[] {
   };
 
   while (i < text.length) {
-    const marker = text.slice(i, i + 2);
+    const marker = markers.find((m) => text.startsWith(m, i));
 
-    if (marker in styles) {
-      const end = findClosing(text, marker, i + 2);
+    if (marker) {
+      const end = findClosing(text, marker, i + marker.length);
 
       if (end !== -1) {
         flush();
 
         const Tag = styles[marker as keyof typeof styles];
 
-        result.push(<Tag key={i}>{parse(text.slice(i + 2, end))}</Tag>);
+        result.push(
+          <Tag key={i}>{parse(text.slice(i + marker.length, end))}</Tag>,
+        );
 
-        i = end + 2;
+        i = end + marker.length;
         continue;
       }
     }
