@@ -39,12 +39,6 @@ export const otherRanks = {
   "Szkoleniowiec Aplikujący": "1566529800783401010",
   "Przewodniczący Komisji Marketingowej": "1566530230321938452",
   "Członek Komisji Marketingowej": "1566530180158062773",
-  // Wynagrodzenia
-  Kierownicze: "1573485324280270909",
-  Wyższe: "1573485325949599825",
-  Specjalistyczne: "1573485328113598514",
-  Najniższe: "1573485329539932312",
-  "Pracownik Miesiąca": "1573485449886957678",
   // Stopnie I Tytuły
   Profesor: "1573485560499142766",
   "Doktor Habilitowany": "1573485564009648199",
@@ -52,8 +46,6 @@ export const otherRanks = {
   // Dodatkowe
   "Wielce Zasłużony Działacz ŻEJ": "1573701250497773609",
   "Zasłużony Działacz ŻEJ": "1573701253463023716",
-  "Medal Pamiątkowy PAA Za Zasługi dla Rozwoju Energetyki Atomowej":
-    "1573701257133301920",
   "Złoty Medal Dyrektora ŻEJ Za Wybitne Osiągnięcia dla Energetyki Jądrowej":
     "1573701260396208219",
   "Złoty Medal Dyrektora ŻEJ Za Wybitne Osiągnięcia Naukowe":
@@ -172,16 +164,6 @@ export const rankGroups = {
       "Członek Komisji Marketingowej",
     ],
   },
-  Wynagrodzenie: {
-    id: "1573485228905857146",
-    ranks: [
-      "Kierownicze",
-      "Wyższe",
-      "Specjalistyczne",
-      "Najniższe",
-      "Pracownik Miesiąca",
-    ],
-  },
   "Stopnie I Tytuły": {
     id: "1573485492643823626",
     ranks: ["Profesor", "Doktor Habilitowany", "Doktor"],
@@ -191,7 +173,6 @@ export const rankGroups = {
     ranks: [
       "Wielce Zasłużony Działacz ŻEJ",
       "Zasłużony Działacz ŻEJ",
-      "Medal Pamiątkowy PAA Za Zasługi dla Rozwoju Energetyki Atomowej",
       "Złoty Medal Dyrektora ŻEJ Za Wybitne Osiągnięcia dla Energetyki Jądrowej",
       "Złoty Medal Dyrektora ŻEJ Za Wybitne Osiągnięcia Naukowe",
       "Medal Dyrektora ŻEJ Za Wkład w Rozwój Elektrowni",
@@ -213,7 +194,6 @@ export const committeesGrouped = {
   ],
   "Stopnie Naukowe, Wynagrodzenie I inne": [
     { allowMultiChoice: false, value: "Stopnie I Tytuły" },
-    { allowMultiChoice: true, value: "Wynagrodzenie" },
     { allowMultiChoice: true, value: "Dodatkowe" },
   ],
 } satisfies Record<
@@ -246,9 +226,6 @@ export function getGroupsForRank(role: string) {
     };
   });
 }
-
-// TODO: make dis work
-export function manageEmployeeRoles(add: AllRanks[], rm: AllRanks[]) {}
 
 export const ranksOrder = Object.keys(mainRanks).reduce(
   (prev, v, idx) => prev.set(v, idx),

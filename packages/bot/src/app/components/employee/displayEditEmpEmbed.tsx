@@ -245,7 +245,7 @@ export async function displayEditEmpEmbed(
     .filter(
       ([group]) =>
         !(
-          ["Stopnie I Tytuły", "Wynagrodzenie"] satisfies Array<
+          ["Stopnie I Tytuły"] satisfies Array<
             keyof typeof rankGroups
           > as string[]
         ).includes(group),
