@@ -63,7 +63,7 @@ function EmployeeChange({
                 <td className="text-left">{prettyChangeType}</td>
               </tr>
               <tr>
-                <td className="text-left font-bold pr-3">Nowa ranga:</td>
+                <td className="text-left font-bold pr-3">Ranga:</td>
                 <td className="text-left">{employeeChange.newRole}</td>
               </tr>
               <tr>
@@ -187,7 +187,7 @@ export function DisplayEmployeeChanges({
                 <TableHead className="mx-0 px-0"></TableHead>
                 <TableHead>ID</TableHead>
                 <TableHead>Typ</TableHead>
-                <TableHead>Nowa Rola</TableHead>
+                <TableHead>Ranga</TableHead>
                 <TableHead>Powód</TableHead>
               </TableRow>
             </TableHeader>
