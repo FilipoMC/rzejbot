@@ -1,9 +1,10 @@
-import NextAuth from "next-auth";
+import { $Enums } from "@prisma/client";
+import NextAuth, { DefaultSession } from "next-auth";
 import Discord from "next-auth/providers/discord";
 import { cacheLife, cacheTag } from "next/cache";
+import { redirect } from "next/navigation";
 import { prisma } from "./prisma";
 import { toPlain } from "./utils";
-import { redirect } from "next/navigation";
 
 async function getEmployees() {
   "use cache: remote";
@@ -102,6 +103,7 @@ async function getEmployeeForAuth(discordId?: string | null) {
     select: {
       id: true,
       nameIC: true,
+      role: true,
     },
   });
 }
@@ -123,20 +125,16 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       if (employee) {
         token.employeeId = employee.id;
         token.nameIC = employee.nameIC;
-        token.pfp = profile?.picture;
+        token.role = employee.role;
       }
       return token;
     },
     session({ session, token }) {
-      if (
-        typeof token.nameIC === "string" &&
-        typeof token.employeeId === "number"
-      ) {
-        session.user.id = token.employeeId.toString();
-        session.user.name = token.nameIC;
-      }
-
+      session.user.id = token.employeeId.toString();
+      session.user.name = token.nameIC;
+      session.user.role = token.role ?? "User";
       session.user.image = token.picture;
+
       return session;
     },
     async signIn({ profile }) {

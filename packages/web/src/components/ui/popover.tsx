@@ -8,8 +8,17 @@ function Popover({ ...props }: PopoverPrimitive.Root.Props) {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />;
 }
 
-function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props) {
-  return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />;
+function PopoverTrigger({
+  noCursorPointer,
+  ...props
+}: PopoverPrimitive.Trigger.Props & { noCursorPointer?: boolean }) {
+  return (
+    <PopoverPrimitive.Trigger
+      data-slot="popover-trigger"
+      {...(!noCursorPointer ? { className: "hover:cursor-pointer" } : {})}
+      {...props}
+    />
+  );
 }
 
 function PopoverContent({
