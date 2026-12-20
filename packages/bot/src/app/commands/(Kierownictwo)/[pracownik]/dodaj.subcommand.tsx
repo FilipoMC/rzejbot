@@ -84,9 +84,8 @@ const empAddmodalSubmitHadler: OnModalKitSubmit = async (interaction, ctx) => {
     rank: modalResponses.rank || "",
     committees: [],
     robloxId: resParsed.data.data[0]?.id,
-    qualification: {
-      create: returnObj,
-    },
+    issuerId: interaction.client.user.id,
+    qualification: returnObj,
   });
 
   if (prismaRes.status === "ok") {

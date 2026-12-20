@@ -27,7 +27,9 @@ export async function POST(req: NextRequest) {
         committees,
         nameIC,
         robloxId,
-        qualification,
+        qualification: {
+          create: qualification,
+        },
         employeeChanges: {
           create: {
             newRole: parsedBody.data.rank,
@@ -35,7 +37,8 @@ export async function POST(req: NextRequest) {
             reason: "Awans Inicjujący",
             issuer: {
               connect: {
-                discordId: parsedBody.data.discordId,
+                discordId:
+                  parsedBody.data.issuerId ?? parsedBody.data.discordId,
               },
             },
           },
