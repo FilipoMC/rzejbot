@@ -25,16 +25,14 @@ const classNames = {
   "Doktor Habilitowany": null,
   Doktor: null,
   // Dodatkowe
-  "Wielce Zasłużony Działacz ŻEJ": "dark:bg-[#39e27f]",
+  "Wielce Zasłużony Działacz ŻEJ": "bg-[#39e27f]",
   "Zasłużony Działacz ŻEJ": "",
   "Złoty Medal Dyrektora ŻEJ Za Wybitne Osiągnięcia dla Energetyki Jądrowej":
-    "dark:bg-[#f1c40f] dark:text-white",
+    "bg-[#f1c40f] text-black",
   "Złoty Medal Dyrektora ŻEJ Za Wybitne Osiągnięcia Naukowe":
-    "dark:bg-[#f1c40f] dark:text-white",
-  "Medal Dyrektora ŻEJ Za Wkład w Rozwój Elektrowni":
-    "dark:bg-[#c27c0e] dark:text-white",
-  "Odznaka Głównego Inżyniera ŻEJ Bezpieczny Rdzeń":
-    "dark:bg-[#7e5109] dark:text-white",
+    "bg-[#f1c40f] text-black",
+  "Medal Dyrektora ŻEJ Za Wkład w Rozwój Elektrowni": "bg-[#c27c0e] text-white",
+  "Odznaka Głównego Inżyniera ŻEJ Bezpieczny Rdzeń": "bg-[#7e5109] text-white",
   "Kierownik Zmiany": null,
 } satisfies Record<keyof typeof otherRanks, string | null>;
 
