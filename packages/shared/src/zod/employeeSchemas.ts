@@ -58,13 +58,12 @@ export const employeePostSchema = z.object({
   nameIC: nameICSchema,
   rank: employeeRanksSchema,
   committees: z.array(otherRanksSchema),
+  issuerId: snowflakeSchema.optional(),
   qualification: z.object({
-    create: z.object({
-      pracownik: z.boolean().optional(),
-      jadrowy: z.boolean().optional(),
-      kierownikZmiany: z.boolean().optional(),
-      szkoleniowiec: z.boolean().optional(),
-    }),
+    pracownik: z.boolean().optional(),
+    jadrowy: z.boolean().optional(),
+    kierownikZmiany: z.boolean().optional(),
+    szkoleniowiec: z.boolean().optional(),
   }),
 });
 

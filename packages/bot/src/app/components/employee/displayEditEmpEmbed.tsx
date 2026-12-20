@@ -256,7 +256,7 @@ export async function displayEditEmpEmbed(
 
   const embed = new EmbedBuilder()
     .setTitle(
-      `${employee.employeeChanges[0]?.newRole} ${shortAcademicTitle ?? ""} ${employee.nameIC}`,
+      `${employee.employeeChanges[0]?.newRole}${shortAcademicTitle ? " " + shortAcademicTitle : ""} ${employee.nameIC}`,
     )
     .setColor(color)
     .setAuthor({ name: user.username, iconURL: user.displayAvatarURL() })

@@ -479,9 +479,11 @@ export async function RaportZmianyComponent({
               <StationRows
                 key={idx}
                 station={station}
-                shortenStationName={Object.keys(sharedConfig.stations).includes(
-                  station.station,
-                )}
+                shortenStationName={
+                  Object.keys(sharedConfig.stations).includes(
+                    station.station,
+                  ) && !station.station.startsWith("U1")
+                }
               />
             ))}
           </TableBody>
@@ -590,7 +592,7 @@ export async function RaportZmianyComponent({
               {accidentList.map((accident, idx) => (
                 <TableRow key={idx}>
                   <TableCell>{idx + 1}</TableCell>
-                  <TableCell className="text-center">
+                  <TableCell className="text-justify whitespace-normal">
                     <RichText>{accident.description}</RichText>
                   </TableCell>
                 </TableRow>
