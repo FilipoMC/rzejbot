@@ -5,6 +5,7 @@ import { ThemeProvider } from "next-themes";
 import { Geist_Mono, Tinos } from "next/font/google";
 import { Suspense } from "react";
 import "./globals.css";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -30,21 +31,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <ThemeProvider attribute="class">
-          <header className="flex">
-            <div className="ml-1.5 mt-1.5">
-              <ToggleDarkMode />
-            </div>
-            <div className="grow"></div>
-            <div className="mr-5 mt-1.5 ">
-              <Suspense fallback="Ładowanie...">
-                <UserHeader />
-              </Suspense>
-            </div>
-          </header>
+        <TooltipProvider>
+          <ThemeProvider attribute="class">
+            <header className="flex">
+              <div className="ml-1.5 mt-1.5">
+                <ToggleDarkMode />
+              </div>
+              <div className="grow"></div>
+              <div className="mr-5 mt-1.5 ">
+                <Suspense fallback="Ładowanie...">
+                  <UserHeader />
+                </Suspense>
+              </div>
+            </header>
 
-          {children}
-        </ThemeProvider>
+            {children}
+          </ThemeProvider>
+        </TooltipProvider>
       </body>
     </html>
   );

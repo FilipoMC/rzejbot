@@ -8,9 +8,10 @@ export function SignOut() {
         "use server";
         await signOut();
       }}
+      className="w-5 h-5"
     >
       <button type="submit">
-        <SquareArrowRightExit className="h-5 hover:cursor-pointer" />
+        <SquareArrowRightExit className="w-5 h-5 hover:cursor-pointer" />
       </button>
     </form>
   );
