@@ -5,6 +5,37 @@ import { auth } from "@/lib/auth";
 import Link from "next/link";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 import { UserRound, Wrench } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "./ui/dropdown-menu";
+
+function DeveloperIconDropdown() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <TooltipTrigger className="hover:cursor-pointer">
+            <Wrench className="h-4 w-4 ml-1" />
+          </TooltipTrigger>
+        }
+      />
+      <DropdownMenuGroup>
+        <DropdownMenuContent>
+          <DropdownMenuLabel>Strony dla deweloperów</DropdownMenuLabel>
+          <DropdownMenuItem render={<Link href="/dev">Dev actions</Link>} />
+          <DropdownMenuItem
+            render={<Link href="/dev/studio">Prisma Studio</Link>}
+          />
+        </DropdownMenuContent>
+      </DropdownMenuGroup>
+    </DropdownMenu>
+  );
+}
 
 export async function UserHeader() {
   const session = await auth();
@@ -32,11 +63,12 @@ export async function UserHeader() {
       <div className="mr-3 flex items-center">
         {(session.user.role === "Dev" || session.user.role === "Guest") && (
           <Tooltip>
-            <TooltipTrigger>
-              {session.user.role === "Dev" ?
-                <Wrench className="h-4 w-4 ml-1" />
-              : <UserRound className="h-4 w-4 ml-1" />}
-            </TooltipTrigger>
+            {session.user.role === "Dev" ?
+              <DeveloperIconDropdown />
+            : <TooltipTrigger>
+                <UserRound className="h-4 w-4 ml-1" />
+              </TooltipTrigger>
+            }
             <TooltipContent>
               {session.user.role === "Dev" ? "Deweloper" : "Gość"}
             </TooltipContent>
