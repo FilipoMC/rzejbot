@@ -30,17 +30,21 @@ import { isManager } from "@/lib/employee";
 import { DisplayEmployeeChanges } from "@/components/employee/employeeChanges";
 import { Metadata } from "next";
 import { DisplayLoas } from "@/components/employee/loas";
+import z from "zod";
 
-async function getEmployee(discordId: string) {
-  "use cache";
+async function getEmployee(uniqueId: string | number) {
+  "use cache: remote";
   cacheTag("all");
-  cacheTag(`employee:discordId:${discordId}`);
+  // TODO: remove the line below, add employee:uniqueId:{} to all the api routes editing employee
+  cacheTag("employees");
+  cacheTag(`employee:uniqueId:${uniqueId}`);
   cacheLife("max");
 
+  const where =
+    typeof uniqueId === "string" ? { discordId: uniqueId } : { id: uniqueId };
+
   const res = await prisma.employee.findUnique({
-    where: {
-      discordId: discordId,
-    },
+    where,
     include: {
       employeeChanges: {
         select: {
@@ -75,20 +79,25 @@ async function getEmployee(discordId: string) {
     },
   });
 
+  cacheTag(`employee:uniqueId:${res?.discordId}`);
+  cacheTag(`employee:uniqueId:${res?.id}`);
+
   return toPlain(res);
 }
 
 export default async function DanePracownikaComponent(
-  props: PageProps<"/pracownik/[discordId]/dane">,
+  props: PageProps<"/pracownik/[uniqueId]/dane">,
 ) {
   const sessionEmployee = await requireEmployee();
 
-  const { discordId } = await props.params;
-  const parsedDcId = snowflakeSchema.safeParse(discordId);
-  if (!parsedDcId.success) {
+  const { uniqueId } = await props.params;
+  const parsedUniqueId = z
+    .union([snowflakeSchema, z.coerce.number().min(1)])
+    .safeParse(uniqueId);
+  if (!parsedUniqueId.success) {
     notFound();
   }
-  const employee = await getEmployee(discordId);
+  const employee = await getEmployee(parsedUniqueId.data);
   if (!employee) {
     notFound();
   }
@@ -334,7 +343,7 @@ export default async function DanePracownikaComponent(
   );
 }
 
-export async function generateMetadata({}: PageProps<"/pracownik/[discordId]/dane">): Promise<Metadata> {
+export async function generateMetadata({}: PageProps<"/pracownik/[uniqueId]/dane">): Promise<Metadata> {
   return {
     title: `Panel Pracownika`,
     openGraph: {

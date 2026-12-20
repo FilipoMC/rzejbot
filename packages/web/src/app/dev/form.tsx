@@ -84,12 +84,12 @@ export function DevForm() {
         <form action={formAction} className="flex gap-2">
           <span>Employee Cache</span>
           <input type="hidden" name="action" value="invalidate-cache" />
-          <input type="hidden" name="format" value="employee:discordId:{}" />
+          <input type="hidden" name="format" value="employee:uniqueId:{}" />
           <Input
             type="text"
             name="cache"
             className="w-50"
-            placeholder="emp discord id"
+            placeholder="emp (discord)? id"
           />
           <Button type="submit">wyslij</Button>
           <div className="grow"></div>
