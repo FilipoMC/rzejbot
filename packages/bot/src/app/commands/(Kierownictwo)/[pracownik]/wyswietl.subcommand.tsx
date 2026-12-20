@@ -7,7 +7,10 @@ import {
 } from "@/utils/commandResponses";
 import { ChatInputCommand, CommandData } from "commandkit";
 import { ApplicationCommandOptionType } from "discord.js";
-import { allRanks } from "@shared/config/ranks";
+import { ApiHelper } from "@/helper/apiHelper";
+import { displayEditEmpEmbed } from "@/app/components/employee/displayEditEmpEmbed";
+import { allRanks, rankGroups } from "@shared/config/ranks";
+import { CustomCommandMetadata } from "@/types/commands";
 
 export const command: CommandData = {
   name: "wyswietl",
@@ -70,4 +73,15 @@ export const chatInput: ChatInputCommand = async ({ interaction }) => {
     false,
   );
   return;
+};
+
+export const metadata: CustomCommandMetadata = {
+  skipLocalMiddleware: true,
+  devSkipPermsCheck: true,
+  permissions: {
+    allowedRoles: [
+      rankGroups["Personel Elektrowni"].id,
+      rankGroups["Kierownictwo Elektrowni"].id,
+    ],
+  },
 };

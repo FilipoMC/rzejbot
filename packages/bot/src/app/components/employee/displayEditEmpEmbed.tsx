@@ -5,6 +5,7 @@ import {
 } from "@shared/types/api";
 import {
   ActionRowBuilder,
+  ButtonBuilder,
   ButtonStyle,
   ChatInputCommandInteraction,
   ColorResolvable,
@@ -46,6 +47,7 @@ import { employeeEditModal } from "./addEditModal";
 import { editCommitteesHandler } from "./editCommittees";
 import { CommandkitBullshitHandler } from "@/utils/classes/bullshitHandler";
 import { listEmployeeLoasHandler } from "./listEmployeeLoas";
+import { websitePages } from "@/config/script";
 
 const HandleModalBullshit = new CommandkitBullshitHandler<ModalKit>();
 const HandleButtonBullshit = new CommandkitBullshitHandler<ButtonKit>();
@@ -200,11 +202,10 @@ export async function displayEditEmpEmbed(
 
   const listLoaBtn = (
     <Button
-      customId={`empdisplay-${interaction.user.id}`}
-      style={ButtonStyle.Primary}
-      onClick={listEmployeeLoasHandler(employee, interaction)}
+      style={ButtonStyle.Link}
+      url={websitePages.employeeDisplay(employee.discordId)}
     >
-      Wyświetl Urlopy
+      Link do strony
     </Button>
   );
   const aRow: Array<ButtonKit[]> = [[], [], [], [], []];
@@ -225,7 +226,7 @@ export async function displayEditEmpEmbed(
       committeeButtons,
     );
   } else {
-    HandleButtonBullshit.replaceOldCollector(interaction.user.id, listLoaBtn);
+    // HandleButtonBullshit.replaceOldCollector(interaction.user.id, listLoaBtn);
   }
 
   const components = aRow.reduce(
