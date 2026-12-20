@@ -14,6 +14,8 @@ export const websitePages = {
     `${websitePages.shiftReport(number)}/edytuj`,
   shiftReportPreview: (number: string) =>
     `${websitePages.shiftReport(number)}/podglad`,
+  employeeDisplay: (discordId: string) =>
+    `${websiteUrl}/pracownik/${discordId}/dane`,
 };
 
 export const shiftEventName = (number: string) => `Zmiana ${number}` as const;
