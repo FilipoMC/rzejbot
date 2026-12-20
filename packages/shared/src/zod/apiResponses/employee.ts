@@ -41,7 +41,7 @@ const employeeAPIResponseSchemaBase = z.object({
     szkoleniowiec: z.boolean(),
   }),
   active: z.boolean(),
-  role: z.enum(["User", "Dev"]),
+  role: z.enum(["User", "Dev", "Guest"]),
 
   updatedAt: isoDateStringSchema,
   createdAt: isoDateStringSchema,
