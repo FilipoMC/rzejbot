@@ -67,7 +67,7 @@ function EmployeeChange({
                 <td className="text-left">{employeeChange.newRole}</td>
               </tr>
               <tr>
-                <td className="text-left font-bold pr-3">Powód:</td>
+                <td className="text-left font-bold pr-3 align-top">Powód:</td>
                 <td className="text-left whitespace-break-spaces">
                   <RichText>{employeeChange.reason}</RichText>
                 </td>
