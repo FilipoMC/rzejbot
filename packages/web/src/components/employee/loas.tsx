@@ -159,7 +159,7 @@ export function DisplayLoas({
           </p>
         : <Table>
             <TableHeader>
-              <TableRow>
+              <TableRow noHover={true}>
                 <TableHead className="mx-0 px-0"></TableHead>
                 <TableHead>ID</TableHead>
                 <TableHead>Rozpoczęcie</TableHead>
