@@ -7,8 +7,6 @@ import {
 } from "@/utils/commandResponses";
 import { ChatInputCommand, CommandData } from "commandkit";
 import { ApplicationCommandOptionType } from "discord.js";
-import { ApiHelper } from "@/helper/apiHelper";
-import { displayEditEmpEmbed } from "@/app/components/employee/displayEditEmpEmbed";
 import { allRanks, rankGroups } from "@shared/config/ranks";
 import { CustomCommandMetadata } from "@/types/commands";
 
