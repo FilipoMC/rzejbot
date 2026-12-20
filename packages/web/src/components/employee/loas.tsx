@@ -80,7 +80,7 @@ function LOA({
               <tr>
                 <td className="text-left font-bold pr-3 align-top">Powód</td>
                 <td className="text-left max-w-100 whitespace-break-spaces">
-                  <RichText>{loa.reason}</RichText>
+                  <RichText>{loa.reason || "*Brak powodu*"}</RichText>
                 </td>
               </tr>
             </tbody>
