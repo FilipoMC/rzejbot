@@ -98,7 +98,7 @@ async function getEmployeeForAuth(discordId?: string | null) {
   }
 
   return await prisma.employee.findUnique({
-    where: { discordId, active: true },
+    where: { discordId, OR: [{ active: true }, { role: "Guest" }] },
     select: {
       id: true,
       nameIC: true,
