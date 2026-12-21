@@ -25,8 +25,8 @@ const classNames = {
   "Doktor Habilitowany": null,
   Doktor: null,
   // Dodatkowe
-  "Wielce Zasłużony Działacz ŻEJ": "bg-[#39e27f]",
-  "Zasłużony Działacz ŻEJ": "",
+  "Wielce Zasłużony Działacz ŻEJ": "bg-[#39e27f] text-black",
+  "Zasłużony Działacz ŻEJ": "bg-[#2abe68] text-black",
   "Złoty Medal Dyrektora ŻEJ Za Wybitne Osiągnięcia dla Energetyki Jądrowej":
     "bg-[#f1c40f] text-black",
   "Złoty Medal Dyrektora ŻEJ Za Wybitne Osiągnięcia Naukowe":

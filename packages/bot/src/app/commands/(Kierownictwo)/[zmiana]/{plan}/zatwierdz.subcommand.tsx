@@ -28,6 +28,7 @@ import {
   ActionRowBuilder,
   ApplicationCommandOptionType,
   ButtonStyle,
+  EmbedBuilder,
   GuildScheduledEventEntityType,
   GuildScheduledEventPrivacyLevel,
   hyperlink,
@@ -161,6 +162,13 @@ export const chatInput: ChatInputCommand = async ({ interaction }) => {
     return;
   }
 
+  const planEmbeds = [
+    new EmbedBuilder()
+      .setTitle(`Plan zmiany - ${shift.shiftNumber}`)
+      .setURL(websitePages.shiftPlan(shift.shiftNumber))
+      .setDescription("Ogólny plan zmiany Elektrowni Jądrowej w Żarnowcu"),
+  ];
+
   await Promise.all([
     (async () => {
       const event = await interaction.guild.scheduledEvents
@@ -196,17 +204,17 @@ export const chatInput: ChatInputCommand = async ({ interaction }) => {
       );
 
       if (ogloszeniaBlokow?.isSendable()) {
-        let content;
+        let content: string | undefined = undefined;
+        let embeds: EmbedBuilder[] | undefined = undefined;
+
         if (event) {
           content = hyperlink(`Zmiana ${shift.shiftNumber}`, event.url);
         } else {
-          content = hyperlink(
-            `Zmiana ${shift.shiftNumber}`,
-            websitePages.shiftPlan(shift.shiftNumber),
-          );
+          embeds = planEmbeds;
         }
         const message = await ogloszeniaBlokow.send({
           content,
+          embeds,
           components: [createActionRow()],
         });
 
@@ -224,7 +232,7 @@ export const chatInput: ChatInputCommand = async ({ interaction }) => {
 
       if (plansChannel?.isSendable()) {
         await plansChannel.send({
-          content: websitePages.shiftPlan(shift.shiftNumber),
+          embeds: planEmbeds,
         });
       }
     })(),
