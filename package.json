@@ -11,15 +11,16 @@
     "clean": "pnpm -r clean",
     "type-check": "pnpm -r exec tsc --noEmit",
     "studio": "pnpm --filter ./packages/web studio",
-    "db-push": "pnpm -F @rzej/web exec prisma db push && pnpm generate",
-    "generate": "pnpm -F @rzej/web exec prisma generate --sql",
-    "format": "prettier --write \"packages/**/src/**/*.{js,ts,tsx}\" && pnpm --filter ./packages/web format",
+    "db-push": "pnpm -F ./packages/web exec prisma db push && pnpm generate",
+    "generate": "pnpm -F ./packages/web exec prisma generate --sql",
+    "format": "prettier --write \"packages/**/src/**/*.{js,ts,tsx}|packages/**/*.sql\" && pnpm --filter ./packages/web format",
     "precommit": "pnpm type-check && pnpm lint && pnpm format"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
-    "typescript": "^5.0.0",
+    "next": "16.4.5",
     "prettier": "3.8.4",
-    "next": "16.4.5"
+    "prettier-plugin-sql-cst": "^0.27.0",
+    "typescript": "^5.0.0"
   }
 }

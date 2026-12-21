@@ -6,7 +6,12 @@ import {
   loading,
 } from "@/utils/commandResponses";
 import { ChatInputCommand, CommandData } from "commandkit";
-import { ApplicationCommandOptionType, Channel, hyperlink } from "discord.js";
+import {
+  ApplicationCommandOptionType,
+  Channel,
+  EmbedBuilder,
+  hyperlink,
+} from "discord.js";
 import channels from "@/config/channels";
 import { websitePages } from "@/config/script";
 import { mainRanks, rankGroups } from "@shared/config/ranks";
@@ -103,7 +108,11 @@ export const chatInput: ChatInputCommand = async ({ interaction }) => {
     description: "Wysyłanie stosownych wiadomości...",
   });
 
-  const stuffToSend: Array<{ channel: Channel | null; content: string }> = [];
+  const stuffToSend: Array<{
+    channel: Channel | null;
+    content?: string;
+    embeds?: EmbedBuilder[];
+  }> = [];
 
   if (isUM) {
     const channel = await interaction.client.channels.fetch(
@@ -118,9 +127,15 @@ export const chatInput: ChatInputCommand = async ({ interaction }) => {
   if (isME) {
     const channel = await interaction.client.channels.fetch(channels.raporty);
 
-    const content = websitePages.shiftReport(shift.shiftNumber);
+    const reportURL = websitePages.shiftReport(shift.shiftNumber);
+    const embeds = [
+      new EmbedBuilder()
+        .setTitle(`Raport zmiany - ${shift.shiftNumber}`)
+        .setURL(reportURL)
+        .setDescription("Ogólny raport zmiany Elektrowni Jądrowej w Żarnowcu"),
+    ];
 
-    stuffToSend.push({ channel, content });
+    stuffToSend.push({ channel, embeds });
 
     const channelKZ = await interaction.client.channels.fetch(
       channels.kierownicy_zmian,
@@ -133,10 +148,10 @@ export const chatInput: ChatInputCommand = async ({ interaction }) => {
 
   let success = true;
 
-  for (const { channel, content } of stuffToSend) {
+  for (const { channel, content, embeds } of stuffToSend) {
     try {
       if (channel?.isSendable()) {
-        await channel.send(content);
+        await channel.send({ content, embeds });
       } else {
         throw "tak";
       }
