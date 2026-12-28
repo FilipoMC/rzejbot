@@ -28,7 +28,7 @@ export default function EmployeeInfoTable({
     } else {
       return {
         style: employee.active ? "Green" : "Red",
-        value: employee.active ? "Aktywny" : "Nie Aktywny",
+        value: employee.active ? "Aktywny" : "Nieaktywny",
       };
     }
   };
@@ -60,7 +60,7 @@ export default function EmployeeInfoTable({
                   </td>
                 </tr>
                 <tr>
-                  <td className="text-left font-bold pr-3">Roblox:</td>
+                  <td className="text-left font-bold pr-3">Roblox ID:</td>
                   <td className="text-left">{employee.robloxId}</td>
                 </tr>
                 <tr>

@@ -41,7 +41,7 @@ export async function POST(
     });
 
     revalidateTag("employees", { expire: 0 });
-    revalidateTag(`employee:uniqueId:{${prismaRes.employee.discordId}}`, {
+    revalidateTag(`employee:uniqueId:${prismaRes.employee.discordId}`, {
       expire: 0,
     });
 
