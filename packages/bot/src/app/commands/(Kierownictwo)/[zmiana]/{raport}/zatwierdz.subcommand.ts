@@ -130,6 +130,7 @@ export const chatInput: ChatInputCommand = async ({ interaction }) => {
     const reportURL = websitePages.shiftReport(shift.shiftNumber);
     const embeds = [
       new EmbedBuilder()
+        .setAuthor({ name: "System teleinformatyczny ŻEJ" })
         .setTitle(`Raport zmiany - ${shift.shiftNumber}`)
         .setURL(reportURL)
         .setDescription("Ogólny raport zmiany Elektrowni Jądrowej w Żarnowcu"),

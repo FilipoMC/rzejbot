@@ -164,6 +164,7 @@ export const chatInput: ChatInputCommand = async ({ interaction }) => {
 
   const planEmbeds = [
     new EmbedBuilder()
+      .setAuthor({ name: "System teleinformatyczny ŻEJ" })
       .setTitle(`Plan zmiany - ${shift.shiftNumber}`)
       .setURL(websitePages.shiftPlan(shift.shiftNumber))
       .setDescription("Ogólny plan zmiany Elektrowni Jądrowej w Żarnowcu"),

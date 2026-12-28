@@ -67,7 +67,7 @@ export async function POST(
     });
 
     revalidateTag("employees", { expire: 0 });
-    revalidateTag(`employee:uniqueId:{${res.employee.discordId}}`, {
+    revalidateTag(`employee:uniqueId:${res.employee.discordId}`, {
       expire: 0,
     });
 

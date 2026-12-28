@@ -68,8 +68,10 @@ async function getEmployee(uniqueId: string | number) {
     },
   });
 
-  cacheTag(`employee:uniqueId:${res?.discordId}`);
-  cacheTag(`employee:uniqueId:${res?.id}`);
+  if (res) {
+    cacheTag(`employee:uniqueId:${res.discordId}`);
+    cacheTag(`employee:uniqueId:${res.id}`);
+  }
 
   return toPlain(res);
 }

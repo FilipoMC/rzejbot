@@ -57,7 +57,7 @@ export async function GET(
     );
   }
   revalidateTag("employees", { expire: 0 });
-  revalidateTag(`employee:uniqueId:{${res.discordId}}`, { expire: 0 });
+  revalidateTag(`employee:uniqueId:${res.discordId}`, { expire: 0 });
 
   return NextResponse.json({ ok: true, data: res });
 }
@@ -131,6 +131,7 @@ export async function PATCH(
     });
 
     revalidateTag("employees", { expire: 0 });
+    revalidateTag(`employee:uniqueId:${res.discordId}`, { expire: 0 });
 
     return NextResponse.json({ ok: true, data: res }, { status: 200 });
   } catch (err) {
