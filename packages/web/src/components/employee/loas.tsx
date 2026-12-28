@@ -19,6 +19,7 @@ import { Button } from "../ui/button";
 import { ChevronsUp, ChevronsDown, ChevronDown, ChevronUp } from "lucide-react";
 import FormatDate from "../formatDate";
 import RichText from "../richText";
+import Link from "next/link";
 
 function LOA({
   loa,
@@ -28,6 +29,7 @@ function LOA({
       approvedBy: {
         select: {
           nameIC: true;
+          discordId: true;
         };
       };
       createdAt: true;
@@ -72,9 +74,11 @@ function LOA({
               <tr>
                 <td className="text-left font-bold pr-3">Zatwierdzone Przez</td>
                 <td className="text-left">
-                  {loa.approvedBy?.nameIC || (
-                    <RichText>*Oczekuje na zatwierdzenie*</RichText>
-                  )}
+                  {loa.approvedBy?.nameIC ?
+                    <Link href={`/pracownik/${loa.approvedBy.discordId}/dane`}>
+                      {loa.approvedBy.nameIC}
+                    </Link>
+                  : <span className="italic">Oczekuje na zatwierdzenie</span>}
                 </td>
               </tr>
               <tr>
@@ -122,6 +126,7 @@ export function DisplayLoas({
       approvedBy: {
         select: {
           nameIC: true;
+          discordId: true;
         };
       };
       createdAt: true;

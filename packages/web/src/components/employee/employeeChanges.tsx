@@ -18,9 +18,9 @@ import { useState } from "react";
 import { Button } from "../ui/button";
 import { ChevronsUp, ChevronsDown, ChevronDown, ChevronUp } from "lucide-react";
 import FormatDate from "../formatDate";
-import FormatDateOrNA from "../formatDateOrNA";
 import { sharedConfig } from "@shared/config/config";
 import RichText from "../richText";
+import Link from "next/link";
 
 function EmployeeChange({
   employeeChange,
@@ -69,7 +69,7 @@ function EmployeeChange({
               <tr>
                 <td className="text-left font-bold pr-3 align-top">Powód:</td>
                 <td className="text-left whitespace-break-spaces">
-                  <RichText>{employeeChange.reason}</RichText>
+                  <RichText>{employeeChange.reason || "*Brak*"}</RichText>
                 </td>
               </tr>
               <tr>
@@ -80,7 +80,13 @@ function EmployeeChange({
               </tr>
               <tr>
                 <td className="text-left font-bold pr-3">Wystawione Przez:</td>
-                <td className="text-left">{employeeChange.issuer.nameIC}</td>
+                <td className="text-left">
+                  <Link
+                    href={`/pracownik/${employeeChange.issuer.discordId}/dane`}
+                  >
+                    {employeeChange.issuer.nameIC}
+                  </Link>
+                </td>
               </tr>
               <tr>
                 <td className="text-left font-bold pr-3">Stworzone:</td>
@@ -88,17 +94,6 @@ function EmployeeChange({
                   {
                     <FormatDate
                       date={employeeChange.createdAt}
-                      format="dd.MM.yyyy HH:mm"
-                    />
-                  }
-                </td>
-              </tr>
-              <tr>
-                <td className="text-left font-bold pr-3">Ostatnia Zmiana:</td>
-                <td className="text-left">
-                  {
-                    <FormatDateOrNA
-                      date={employeeChange.updatedAt}
                       format="dd.MM.yyyy HH:mm"
                     />
                   }

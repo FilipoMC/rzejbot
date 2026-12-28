@@ -67,6 +67,9 @@ export async function POST(
     });
 
     revalidateTag("employees", { expire: 0 });
+    revalidateTag(`employee:uniqueId:{${res.employee.discordId}}`, {
+      expire: 0,
+    });
 
     return NextResponse.json({ ok: true, data: res }, { status: 201 });
   } catch (err) {

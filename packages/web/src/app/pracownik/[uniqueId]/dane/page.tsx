@@ -1,20 +1,11 @@
 import { requireEmployee } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { toPlain } from "@/lib/utils";
-import {
-  getGroupsForRank,
-  mainRanks,
-  otherRanks,
-  rankGroups,
-} from "@shared/config/ranks";
+import { getGroupsForRank, otherRanks, rankGroups } from "@shared/config/ranks";
 import { snowflakeSchema } from "@shared/zod/discordSchemas";
 import { cacheLife, cacheTag } from "next/cache";
 import { notFound } from "next/navigation";
-import RobloxUsername from "@/components/robloxUsername";
-import { PopoverContent } from "@/components/ui/popover";
-import { Popover, PopoverTrigger } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
-import { Suspense } from "react";
 import IsActiveBadge from "@/components/employee/badges";
 import { AdditionalRolesCollapsible } from "@/components/employee/additionalRolesCollapsible";
 import {
@@ -24,19 +15,17 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { sharedConfig } from "@shared/config/config";
-import { Badge } from "@/components/ui/badge";
 import { isManager } from "@/lib/employee";
 import { DisplayEmployeeChanges } from "@/components/employee/employeeChanges";
 import { Metadata } from "next";
 import { DisplayLoas } from "@/components/employee/loas";
 import z from "zod";
+import EmployeeInfoTable from "./employeeInfoTable";
 
+export type GetEmployeReturnType = Awaited<ReturnType<typeof getEmployee>>;
 async function getEmployee(uniqueId: string | number) {
   "use cache: remote";
   cacheTag("all");
-  // TODO: remove the line below, add employee:uniqueId:{} to all the api routes editing employee
-  cacheTag("employees");
   cacheTag(`employee:uniqueId:${uniqueId}`);
   cacheLife("max");
 
@@ -132,31 +121,6 @@ export default async function DanePracownikaComponent(
       vals.push(roles as Array<keyof typeof otherRanks>);
     });
 
-  const employeeStatusBadge = (): { style: string; value: string } => {
-    const currentDate = new Date();
-    const isOnLoa = employee.loas?.[0]?.endDate > currentDate;
-
-    if (isOnLoa) {
-      return {
-        style: "Blue",
-        value: "Na Urlopie",
-      };
-    } else {
-      return {
-        style: employee.active ? "Green" : "Red",
-        value: employee.active ? "Aktywny" : "Nie Aktywny",
-      };
-    }
-  };
-
-  const academicTitle = employee.committees.filter((e) =>
-    (rankGroups["Stopnie I Tytuły"].ranks as string[]).includes(e),
-  )[0] as "Profesor" | "Doktor Habilitowany" | "Doktor" | "";
-  const employeeRankColor =
-    sharedConfig.roleColors[
-      employee.employeeChanges[0].newRole as keyof typeof mainRanks
-    ];
-
   return (
     <div className="max-w-190 w-full self-center px-10 mb-15">
       <Card className="">
@@ -177,75 +141,7 @@ export default async function DanePracownikaComponent(
         </CardHeader>
         <CardContent>
           <div className="h-10" />
-          <table className="max-w-200 w-full self-center">
-            <thead>
-              <tr>
-                <th className="text-center align-bottom">Pracownik</th>
-                <th className="text-center align-bottom">Ranga</th>
-                {academicTitle && (
-                  <th className="text-center align-bottom">Tytuł Akademicki</th>
-                )}
-                <th className="text-center align-bottom">Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="text-center">
-                  <Popover>
-                    <PopoverTrigger>{employee.nameIC}</PopoverTrigger>
-                    <PopoverContent>
-                      <table>
-                        <tbody>
-                          <tr>
-                            <td className="text-left font-bold pr-3">
-                              Roblox:
-                            </td>
-                            <td className="text-left">
-                              <Suspense fallback="Ładowanie...">
-                                <RobloxUsername robloxId={employee.robloxId} />
-                              </Suspense>
-                            </td>
-                          </tr>
-                          <tr>
-                            <td className="text-left font-bold pr-3">
-                              Discord ID:
-                            </td>
-                            <td className="text-left">{employee.discordId}</td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </PopoverContent>
-                  </Popover>
-                </td>
-
-                <td className="text-center">
-                  {
-                    <Badge
-                      style={{
-                        backgroundColor: employeeRankColor.bg,
-                        color: employeeRankColor?.text ?? "white",
-                      }}
-                    >
-                      {employee.employeeChanges[0].newRole}
-                    </Badge>
-                  }
-                </td>
-
-                {academicTitle && (
-                  <td className="text-center">{academicTitle}</td>
-                )}
-
-                <td className="text-center">
-                  <IsActiveBadge
-                    style={
-                      employeeStatusBadge().style as "Green" | "Blue" | "Red"
-                    }
-                    value={employeeStatusBadge().value}
-                  />
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <EmployeeInfoTable employee={employee} />
 
           <Separator className="my-10 max-w-200 self-center" />
 
