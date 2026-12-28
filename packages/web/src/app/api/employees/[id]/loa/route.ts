@@ -41,6 +41,9 @@ export async function POST(
     });
 
     revalidateTag("employees", { expire: 0 });
+    revalidateTag(`employee:uniqueId:{${prismaRes.employee.discordId}}`, {
+      expire: 0,
+    });
 
     return NextResponse.json({ ok: true, data: prismaRes }, { status: 201 });
   } catch (err) {

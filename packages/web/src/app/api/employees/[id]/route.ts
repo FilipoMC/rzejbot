@@ -56,6 +56,8 @@ export async function GET(
       { status: 404 },
     );
   }
+  revalidateTag("employees", { expire: 0 });
+  revalidateTag(`employee:uniqueId:{${res.discordId}}`, { expire: 0 });
 
   return NextResponse.json({ ok: true, data: res });
 }
